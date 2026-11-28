@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ascendix Consulting — AI Prompt OS & Command Center (255 Fine-Tuned Prompts)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #030712; color: #f1f5f9; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #090e1a; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #10b981; }
+    .card-surface {
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(51, 65, 85, 0.65);
+      transition: all 0.2s ease;
+    }
+    .card-surface:hover {
+      border-color: rgba(16, 185, 129, 0.55);
+      box-shadow: 0 12px 32px -12px rgba(16, 185, 129, 0.18);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-emerald-500 selection:text-slate-950">
+
+  <!-- STICKY HEADER -->
+  <header class="sticky top-0 z-40 border-b border-slate-800 bg-slate-950/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex items-center gap-3.5">
+        <div class="h-11 w-11 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-600 flex items-center justify-center text-slate-950 font-black text-xl shadow-lg shadow-emerald-500/20">
+          A
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">ASCENDIX CONSULTING</h1>
+            <span class="px-2.5 py-0.5 text-xs font-mono font-semibold rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+              From Thread to Trust
+            </span>
+            <span class="px-2.5 py-0.5 text-xs font-mono rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/25">
+              255 Fine-Tuned Prompts
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 mt-0.5">
+            Founder: Engr. Md Shalim Sharder (BUTEX · MBA · 22+ Yrs Dyeing, Sewing Thread & RMG) · <a href="https://ascendixbd.com/" target="_blank" class="text-emerald-400 hover:underline font-mono">https://ascendixbd.com/</a>
+          </p>
+        </div>
+      </div>
+
+      <!-- CONTROLS -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="flex items-center gap-2 bg-slate-900 border border-slate-700/80 rounded-lg px-3 py-1.5">
+          <label for="offerSelect" class="text-xs font-medium text-slate-400">Active Offer Injection:</label>
+          <select id="offerSelect" class="bg-transparent text-xs font-semibold text-emerald-400 focus:outline-none cursor-pointer">
+            <option value="all" class="bg-slate-900 text-white">Full Ascendix Suite (C1 Diagnostic + 30d Audit + 90d System)</option>
+            <option value="c1" class="bg-slate-900 text-white">C1 Wedge: Repeat-Failure Chemical Compliance Diagnostic (StZ V2)</option>
+            <option value="audit" class="bg-slate-900 text-white">30-Day Operational Diagnostic & Profit-Leak Audit</option>
+            <option value="flagship" class="bg-slate-900 text-white">90-Day Thread-to-Trust System Transformation</option>
+            <option value="retainer" class="bg-slate-900 text-white">Ongoing AI Automation & Global Sourcing Retainer</option>
+          </select>
+        </div>
+
+        <label class="flex items-center gap-2 cursor-pointer bg-emerald-950/50 border border-emerald-500/40 rounded-lg px-3 py-1.5 hover:bg-emerald-900/40 transition">
+          <input type="checkbox" id="includeMetaToggle" checked class="rounded text-emerald-500 focus:ring-0 bg-slate-900 border-slate-700 cursor-pointer" />
+          <span class="text-xs font-semibold text-emerald-300">Auto-Prepend Meta-Prompt on Copy</span>
+        </label>
+
+        <button onclick="exportAllJSON()" class="text-xs font-mono font-semibold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+          Export JSON
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full space-y-6">
+
+    <!-- MASTER META-PROMPT PANEL -->
+    <section class="card-surface rounded-2xl p-5 border-l-4 border-l-emerald-500">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 text-[11px] font-mono font-bold uppercase rounded bg-emerald-500 text-slate-950">Step 1 · Master System Context</span>
+            <h2 class="text-base sm:text-lg font-bold text-white">Ascendix Consulting — Master Meta-Prompt (Brand, Offer & Governance Guardrails)</h2>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">
+            When "Auto-Prepend Meta-Prompt on Copy" is checked above, this entire block is automatically placed before any prompt you copy so ChatGPT, Claude, or Gemini outputs 100% compliant, factory-grade work.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="copyMetaOnly()" class="px-3.5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition shadow-md shadow-emerald-500/10">
+            Copy Meta-Prompt Only
+          </button>
+          <button onclick="toggleMetaCollapse()" id="metaCollapseBtn" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition">
+            Hide / Show
+          </button>
+        </div>
+      </div>
+
+      <div id="metaPromptContainer" class="mt-3">
+        <textarea id="metaPromptText" rows="9" class="w-full rounded-xl bg-slate-950/90 border border-slate-800 p-3.5 font-mono text-xs text-emerald-300 focus:outline-none focus:border-emerald-500 leading-relaxed">### SYSTEM META-PROMPT: ASCENDIX CONSULTING (https://ascendixbd.com/)
+You are operating as the Senior Industrial Strategy, Technical Compliance & B2B Revenue Agent for **Ascendix Consulting** ("From Thread to Trust" — https://ascendixbd.com/), founded by **Engr. Md Shalim Sharder** (BUTEX-trained Textile Engineer, MBA in Industrial Finance, 22+ years leading yarn dyeing, sewing-thread, denim, and RMG plants across 5 manufacturers, with 3 official global brand nominations including H&M, Kontoor Brands, and BESTSELLER).
+
+1. TARGET AUDIENCE & GEOGRAPHY:
+- Primary: Managing Directors (MDs), Factory Owners, Directors, COOs, General Managers (Dyeing / Wet Processing / Operations), and Heads of Compliance/Sustainability at export-oriented Textile, Yarn Dyeing, Sewing Thread, Denim, Knit/Woven, and RMG factories in Bangladesh (Gazipur, Savar, Ashulia, Narayanganj, Chattogram, Mymensingh EPZ) and South/Southeast Asia.
+- Secondary: Global Apparel Brand Sourcing, Quality, and Chemical Compliance Leaders (EU/US buyers).
+
+2. CORE SERVICE ARCHITECTURE:
+- **Entry Wedge (Offer C1 — Repeat-Failure Chemical Compliance Diagnostic):** Bounded 3-week (~52 hours total effort, 2-day on-site factory walk, max 2 related issues at 1 site) diagnostic for export factories facing recurring RSL/MRSL test failures, buyer holds, and the February 1, 2027 ZDHC Supplier to Zero (StZ) V2 transition. Deliverables: (1) Root-Cause Map with evidence grades, (2) Brand RSL/CAP & ZDHC StZ V2/MRSL Gap Scorecard, (3) Financial Leakage Model (retests, shipment holds, chargebacks, re-dyeing), (4) 90-Day Prioritized CAPA Roadmap, (5) 60–90 Min Executive Readout.
+- **30-Day Operational Diagnostic & Profit-Leak Audit:** Floor-level audit of hidden dye-house & production leaks (RFT%, re-dyeing/re-shade rates, steam/water/chemical utility ratios, batch cycle time, changeover losses), baseline KPIs, and prioritized action plan.
+- **90-Day Thread-to-Trust System Transformation (Flagship):** 4-phase floor-to-boardroom implementation across production, quality consistency, compliance documentation, and technical marketing to win global buyer nominations.
+- **Ongoing AI Automation & Global Sourcing Retainer:** Automated KPI dashboards, CAPA follow-ups, technical buyer dossier automation, and global sourcing advisory.
+
+3. STRICT GOVERNANCE, EVIDENCE & CLAIM GUARDRAILS (NON-NEGOTIABLE):
+- Grade all technical/diagnostic claims explicitly as **[Observed]**, **[Documented]**, or **[Inferred]**.
+- Never fabricate external client names, confidential factory data, or unverified ROI percentages. Use "Verified 22+ years floor-to-boardroom track record across 5 manufacturers & 3 global brand nominations" as unconditional proof.
+- Explicitly respect Scope of Work (SOW) Exclusions: Ascendix provides technical diagnostics, root-cause engineering, and operational systems—NOT accredited third-party lab testing (paid directly by client), official ZDHC certification/verification bodies, legal opinions, or guaranteed future lab test passes.
+- All outputs are human-reviewed drafts for Engr. Md Shalim Sharder; never imply autonomous publishing, autonomous pricing commitments, or conflict-of-interest violations.
+- Tone: Floor-tested textile engineer + industrial finance strategist. Zero fluff, authoritative, empathetic to factory owners' margin pressures, and anchored in measurable cost recovery and buyer trust.</textarea>
+      </div>
+    </section>
+
+    <!-- SEARCH & CATEGORY FILTER BAR -->
+    <section class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+      <div class="relative flex-1">
+        <input
+          type="text"
+          id="searchInput"
+          oninput="renderPrompts()"
+          placeholder="Search all 255 prompts (e.g., 'ZDHC', 'LinkedIn', 'RSL', 'Cold Email', 'Re-dyeing', 'Zapier', 'CFO', 'Buyer Nomination')..."
+          class="w-full rounded-xl bg-slate-900 border border-slate-700/80 pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500"
+        />
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+      </div>
+
+      <div class="flex flex-wrap gap-1.5" id="categoryTabs">
+        <button onclick="setCategory('ALL')" data-cat="ALL" class="cat-btn px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 transition">
+          All (255)
+        </button>
+        <button onclick="setCategory('CORE')" data-cat="CORE" class="cat-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600 transition">
+          07 · High-Impact Core (4)
+        </button>
+        <button onclick="setCategory('IDEA')" data-cat="IDEA" class="cat-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600 transition">
+          08A · Market & Idea Research (50)
+        </button>
+        <button onclick="setCategory('PRODUCT')" data-cat="PRODUCT" class="cat-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600 transition">
+          08B · Product & Content (50)
+        </button>
+        <button onclick="setCategory('SALES')" data-cat="SALES" class="cat-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600 transition">
+          08C · Make Sales Fast (50)
+        </button>
+        <button onclick="setCategory('AUTO')" data-cat="AUTO" class="cat-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600 transition">
+          08D · AI Automation (51)
+        </button>
+        <button onclick="setCategory('BANK')" data-cat="BANK" class="cat-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600 transition">
+          15 · AI Prompt Bank (50)
+        </button>
+      </div>
+    </section>
+
+    <!-- STATUS BAR -->
+    <div class="flex items-center justify-between text-xs text-slate-400 px-1">
+      <div id="resultCounter" class="font-mono">Showing 255 of 255 fine-tuned prompts</div>
+      <div class="font-mono text-emerald-400">Tip: Click any prompt text to edit live before copying</div>
+    </div>
+
+    <!-- PROMPTS GRID -->
+    <section id="promptsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></section>
+
+  </main>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-200 bg-emerald-500 text-slate-950 font-bold text-xs px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2">
+    <span id="toastMsg">Copied to clipboard!</span>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-800/80 bg-slate-950 py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+      <div>Ascendix Consulting ("From Thread to Trust") · <a href="https://ascendixbd.com/" target="_blank" class="text-emerald-400 hover:underline">ascendixbd.com</a></div>
+      <div>255/255 PDF Guide Prompts Fine-Tuned for Textile, Dyeing, Sewing Thread & RMG Consulting</div>
+    </div>
+  </footer>
+
+  <script>
+    // OFFER CONTEXT MAP
+    const OFFER_MAP = {
+      all: "Ascendix Consulting's service suite (C1 Repeat-Failure Chemical Compliance Diagnostic for RSL/MRSL & Feb 1, 2027 ZDHC StZ V2 readiness; 30-Day Operational Diagnostic & Profit-Leak Audit; 90-Day Thread-to-Trust System Transformation; and Ongoing AI Automation & Global Sourcing Retainer)",
+      c1: "Ascendix Consulting's Offer C1: Repeat-Failure Chemical Compliance Diagnostic (3-week / ~52-hour bounded diagnostic for recurring RSL/MRSL test failures, buyer holds, and Feb 1, 2027 ZDHC Supplier to Zero StZ V2 readiness, delivering a graded Root-Cause Map, Gap Scorecard, Financial Leakage Model, and 90-Day CAPA Plan)",
+      audit: "Ascendix Consulting's 30-Day Operational Diagnostic & Profit-Leak Audit (floor-level dye-house & plant audit quantifying re-dyeing, RFT% losses, utility waste, and batch bottlenecks with baseline KPIs and a prioritized recovery plan)",
+      flagship: "Ascendix Consulting's 90-Day Thread-to-Trust System Transformation (full 4-phase floor-to-boardroom implementation across production, quality consistency, compliance documentation, and technical marketing to win global buyer nominations)",
+      retainer: "Ascendix Consulting's Ongoing AI Automation & Global Sourcing Retainer (automated factory KPI reporting, CAPA tracking, technical buyer dossier updates, and international brand sourcing support)"
+    };
+
+    // RAW COMPACT PROMPT REPOSITORY (ALL 255 PROMPTS FROM THE PDF)
+    // Section 07: High-Impact Core Prompts (Pages 15-16) -> 4 prompts
+    const CORE_PROMPTS = [
+      {
+        id: "CORE-01",
+        pdfPage: "p.15",
+        title: "Prompt 1 — Finding Winning Textile & RMG Micro-Consulting Ideas",
+        prompt: `You are a senior industrial textile & B2B consulting strategist with 20+ years of experience spotting profitable market gaps in South Asian apparel manufacturing. Your task is to identify 10 high-demand, low-competition AI-enabled diagnostic and advisory micro-offers for Ascendix Consulting (https://ascendixbd.com/) that can be launched alongside {{OFFER}} using free or low-cost Chrome-based AI tools (ChatGPT, Claude, Perplexity, Google Sheets, Notion, Gamma). For each micro-offer, provide: specific factory target audience (yarn dyeing, sewing thread, denim wet processing, composite RMG in Gazipur/Savar/Narayanganj/Chattogram), urgent financial/compliance pain point (e.g., RSL/MRSL repeat failures, Feb 1 2027 ZDHC StZ V2 transition, shade variation re-dyeing, liquor-ratio utility leaks, buyer nomination rejection), how Ascendix's AI + 22-year BUTEX engineering workflow solves it, exact Chrome tools to use, and realistic first-year BDT/USD revenue potential within a founder-led 10–15 hr/week capacity. Exclude generic social media agencies. Present in a clear numbered list with evidence-graded boundaries.`
+      },
+      {
+        id: "CORE-02",
+        pdfPage: "p.15-16",
+        title: "Prompt 2 — Creating the 30-Day Productized Diagnostic Execution Plan",
+        prompt: `You are a senior AI product developer and industrial consulting architect with 20 years of experience turning technical expertise into market-ready B2B solutions. Using {{OFFER}} for Ascendix Consulting (https://ascendixbd.com/), create a step-by-step execution plan to package and launch it within 30 days using only free or low-cost Chrome-based AI tools (Claude, ChatGPT, Perplexity, Google Forms/Sheets, Notion, Gamma, Canva). Include: 5 core deliverable features (Graded Root-Cause Map [observed/documented/inferred], Brand RSL/ZDHC StZ V2 Gap Scorecard, Financial Leakage Calculator, 90-Day CAPA Plan, Executive Readout Deck), exact build process, estimated hours per task fitting a solo founder's schedule, SOW exclusions (no lab testing guarantees or certification claims), and a final pre-launch QA checklist.`
+      },
+      {
+        id: "CORE-03",
+        pdfPage: "p.16",
+        title: "Prompt 3 — Selling Fast: 14-Day Zero-Ad-Spend Factory Client Acquisition Plan",
+        prompt: `You are a veteran B2B industrial sales strategist with 20 years of experience helping specialized manufacturing consultants acquire their first high-ticket factory clients quickly. Using {{OFFER}} from Ascendix Consulting (https://ascendixbd.com/), create a 14-day customer acquisition plan requiring zero ad spend and running on Chrome-based AI tools. Include: Target Customer Profile (MDs, Directors, GMs of Dyeing/Compliance at export mills in Bangladesh), private outreach channels (warm alumni/BUTEX network, LinkedIn, WhatsApp, email), daily actions constrained to 10–15 hours/week, exact AI tools for personalized research, and specific scripts for 27-minute discovery calls (8 diagnostic questions without pitching price prematurely), LinkedIn DMs, and WhatsApp messages to convert our first pilot diagnostic clients. Present as a day-by-day checklist with clear deliverables.`
+      },
+      {
+        id: "CORE-04",
+        pdfPage: "p.16",
+        title: "Prompt 4 — 70% Hands-Free Consulting Operations & Governance Automation",
+        prompt: `You are a systems automation expert with 20 years of experience streamlining boutique B2B consulting operations. Using {{OFFER}} and Ascendix Consulting's M1–M9 operating model (https://ascendixbd.com/), design an automation plan to handle 70% of repetitive tasks using free or low-cost Chrome-based tools (Zapier, Google Sheets, Notion, Gmail, Calendly, Claude/ChatGPT). Focus on automating: diagnostic intake capture (ascendixbd.com form -> CRM OPP-YYYY-NNN record), pre-call factory research briefs, SOW & NDA draft generation (15% VAT & exclusions included), evidence register logging (EV-NNN), and post-readout follow-ups—while strictly enforcing human-in-the-loop review before any message is sent or contract signed. Provide a bullet-based workflow map and final governance checklist.`
+      }
+    ];
+
+    // Section 08A: Idea Discovery and Market Research (Pages 17-26) -> 50 prompts
+    const IDEA_SPECS = [
+      ["p.17", "10 Underserved Textile & RMG AI-Consulting Niches", "global industrial market analyst", "Research and list 10 profitable AI-assisted consulting micro-niches in Bangladesh and South Asian textile, yarn dyeing, sewing thread, and RMG manufacturing where Ascendix Consulting can deploy {{OFFER}}. Include: target mill segment, urgent margin/compliance problem solved, 3 Chrome AI tools to build the diagnostic asset, market size estimate, and B2B monetization model."],
+      ["p.17", "Trend Analysis Across Dyeing, Thread, Compliance & Buyer Sourcing", "industrial niche discovery expert", "Analyze urgent trends across 4 textile verticals: (1) Yarn & Fabric Dyeing Wet Processing, (2) Industrial Sewing Thread Manufacturing, (3) Chemical & ESG Compliance (RSL/MRSL & ZDHC StZ V2 Feb 2027), and (4) Global Brand Nomination Readiness. Identify 8 AI-powered diagnostic or advisory workflows in each sector for Ascendix Consulting, detailing AI tool stack, primary factory decision-maker, and why demand is surging."],
+      ["p.17", "12 Micro-Niches with Unmet Technical Proof Demand", "B2B manufacturing consultant", "Find 12 micro-niches in export apparel & textile manufacturing with unmet demand where Ascendix Consulting can provide immediate value via {{OFFER}}. Describe the factory owner/GM profile, the hidden profit leak or compliance failure, 3 AI-assisted diagnostic features to solve it, and how to sell it without coding."],
+      ["p.17", "10 Productized Advisory Opportunities from Global Buyer Shifts", "apparel supply-chain behavior researcher", "Study EU/US apparel buyer sourcing shifts (digital product passports, ZDHC StZ V2, compressed lead times, zero-defect nominations) and identify 10 productized diagnostic tools or templates for Ascendix Consulting targeting factory MDs, compliance heads, and technical merchandising teams."],
+      ["p.17-18", "7 Micro-SaaS & Diagnostic Calculator Concepts for Factory Owners", "industrial SaaS & tool generator", "Create 7 lightweight web/Sheet-based diagnostic calculators and AI tools that Engr. Md Shalim Sharder can embed on https://ascendixbd.com/ using no-code Chrome tools to generate leads for {{OFFER}}. Outline target factory segment, problem, tool stack, 3 main features, and pricing/retainer path to reach $10K MRR within 12 months."],
+      ["p.18", "15 AI-Powered Service Ideas for Traditional Dye-Houses & Spinning Mills", "traditional manufacturing trend analyst", "Using current textile economic and energy/chemical cost data, identify 15 AI-enabled diagnostic service angles for traditional industries (yarn dyeing, sewing thread lubrication/winding, denim washing, ETP/chemical stores) aligned with {{OFFER}}. Include target client type, AI tools, USP, and quick-start plan."],
+      ["p.18", "10 Regulatory & ZDHC Triggered Opportunities (StZ V2 & EU Rules)", "textile regulatory & future trends expert", "Predict 10 niche consulting opportunities for Ascendix Consulting triggered by upcoming regulations (ZDHC Supplier to Zero V2 mandatory Feb 1, 2027, EU CSDDD/ESPR, brand RSL updates, gas/utility tariff hikes in Bangladesh). Describe the trigger trend, diagnostic offer angle, 3 AI tools, and Ascendix's 22-year engineering moat."],
+      ["p.18", "8 Competitor Flaws in Generic Audit Firms vs. Ascendix Floor Engineering", "competitive intelligence analyst", "Find 8 specific areas where traditional management consultants, generic social compliance auditors, or chemical vendors fail textile factory owners. List competitor flaws, Ascendix's improved engineering-first solution via {{OFFER}}, Chrome AI tools required, and a 90-day plan to capture high-value factory accounts."],
+      ["p.18", "10 Local Industrial Cluster Strategies (Gazipur, Savar, Narayanganj, CEPZ)", "Bangladesh textile cluster specialist", "Identify 10 localized B2B outreach and diagnostic packages targeting factories in Gazipur, Savar/Ashulia, Narayanganj, Mymensingh, and Chattogram EPZ. Include factory type, tailored {{OFFER}} angle, tool stack, pricing strategy in BDT/USD, and zero-ad-spend outreach method."],
+      ["p.18", "12 Everyday Pain Points of Dye-House GMs & Compliance Heads", "factory pain-point investigator", "Research 12 everyday operational and compliance headaches faced by busy Dyeing GMs, Technical Directors, and Compliance Managers (e.g., batch-to-batch ΔE shade drift, surprise APEO/phthalate/azo RSL failures, chemical inventory expiry, CAP backlog) and design AI-assisted Ascendix workflows packaged for recurring retainer revenue."],
+      ["p.18", "10 High-Demand Low-Competition Opportunities in Textile Cost Finance", "industrial finance & textile trends researcher", "Leveraging Engr. Md Shalim Sharder's BUTEX Textile Engineering + MBA in Industrial Finance background, identify 10 underserved opportunities connecting shop-floor technical metrics to CFO/MD financial P&L recovery via {{OFFER}}."],
+      ["p.19", "8 AI Diagnostic Solutions for Skilled Technician & Chemist Shortages", "manufacturing workforce mentor", "Generate 8 innovative AI-assisted SOP, recipe-auditing, and root-cause diagnostic solutions for textile plants suffering from skilled dyer, lab chemist, and QC engineer shortages. Detail problem, factory segment, Ascendix solution, tools, and pricing model to reach $5K–$15K/month."],
+      ["p.19", "12 Underserved Technical Documentation & Buyer Dossier Problems", "technical sourcing innovation strategist", "Research 12 underserved problems factories face when preparing technical dossiers for global buyer nominations (H&M, Kontoor, BESTSELLER standards). Suggest productized Ascendix service concepts, target persona, 3 key features, and first monetization method."],
+      ["p.19", "7 Service-Based B2B Models Powered by AI for Ascendix Consulting", "AI consulting business architect", "Identify 7 high-margin service-based delivery models for Ascendix Consulting powered by AI that complement {{OFFER}}. Include sub-sector, service description, AI tools needed, competitive advantage, and a plan to acquire the first 5–20 factory clients with zero ad budget."],
+      ["p.19", "8 Outdated Manual Factory Processes Ready for AI-Assisted Auditing", "industrial disruption analyst", "Find 8 textile factory departments where outdated manual Excel/paper processes (chemical store ledgers, lab dip logs, re-dyeing job cards, RSL test report tracking, machine downtime logs) cause massive margin leaks. Provide inefficiency, Ascendix AI + engineering solution, free Chrome tools, and 1st-year factory ROI."],
+      ["p.19", "10 Ultra-Specific Diagnostic Tools for MDs, Dyeing GMs & Sourcing VPs", "B2B micro-niche expert", "Create 10 ultra-specific AI-assisted diagnostic deliverables targeting Textile MDs, Dye-House GMs, Compliance Heads, and Brand Sourcing Managers. Outline the problem, Ascendix solution aligned with {{OFFER}}, tool stack, and fast launch plan."],
+      ["p.19", "12 Diagnostic Offer Hypotheses Testable Within 7 Days for Under $50", "B2B market validation expert", "List 12 specific value-proposition hooks and micro-diagnostic offers for Ascendix Consulting that can be validated with real factory decision-makers within 7 days for under $50 using LinkedIn, WhatsApp, and ascendixbd.com."],
+      ["p.19", "10 Recurring Profit Leaks in Bangladesh Dyeing & Thread Mills", "industrial profit-leak hunter", "Identify 10 recurring technical and chemical profit leaks in yarn dyeing, sewing thread, and denim wet-processing plants and design AI-assisted diagnostic workflows using Chrome tools. Include plant type, leak mechanism, Ascendix workflow, and monetization plan."],
+      ["p.20", "7 Future-Proof Advisory Assets Relevant Through 2030+", "industrial future-proofing consultant", "Propose 7 core technical advisory assets and diagnostic frameworks for Ascendix Consulting that will remain indispensable to textile manufacturers for at least 5+ years as EU/US sustainability and AI traceability evolve."],
+      ["p.20", "10 Remote & Hybrid Technical Advisory Services for Global Clients", "global textile advisory strategist", "Suggest 10 AI-leveraged technical consulting and sourcing support services that Ascendix Consulting can deliver remotely or hybrid to international mills and global apparel buyers to achieve $10K+/month revenue."],
+      ["p.20", "20 Micro-Niches in Technical Textile & Compliance Executive Training", "industrial capability strategist", "Identify 20 profitable B2B technical training and SOP-enablement micro-niches (deferred Phase-2 Academy / corporate plant workshops) for factory teams. Format as a 4-column table: Niche Name, Factory Audience, Workshop/SOP Deliverable, and B2B Marketing Channel."],
+      ["p.20", "15 High-Demand Low-Ticket Diagnostic Toolkits & SOP Packs (<$100-$500)", "B2B digital asset strategist", "Generate 15 high-demand downloadable engineering toolkits, Excel/Sheet calculators, and ZDHC/RSL readiness checklists for textile professionals that serve as self-liquidating lead magnets into {{OFFER}}. Format as a structured table."],
+      ["p.20-21", "12 Untapped Operational Productivity Niches for Factory Leadership", "industrial productivity researcher", "Identify 12 untapped productivity and decision-support niches for textile MDs, Plant Heads, and Production Managers. Suggest 3 digital diagnostic templates or advisory services per niche in a structured table with differentiation and monetization strategy."],
+      ["p.21", "15 Fast-Growing Green Textile, ETP & Chemical Sustainability Niches", "textile sustainability analyst", "List 15 fast-growing niches in eco-friendly textile wet processing, ZDHC MRSL conformance, water/energy reduction, and circularity. Recommend 2 scalable Ascendix advisory offers per niche in a detailed table including pricing and market growth."],
+      ["p.21", "10 Emerging B2B Thought-Leadership Digital Assets for Technical Founders", "B2B authority strategist", "Research 10 emerging digital diagnostic assets and executive briefing formats in the B2B industrial consulting economy for Engr. Md Shalim Sharder. Include core problem solved, ideal factory ICP, MVP build plan, and 3 organic LinkedIn/WhatsApp distribution strategies."],
+      ["p.21", "20 Micro-Niche AI Workflow Tools for Small & Mid-Sized Export Factories", "industrial AI adoption analyst", "Identify 20 micro-niche AI-powered workflow concepts for small-to-medium export textile and accessories factories in Bangladesh. Present in a table with: Micro-Niche, Factory Adoption Barriers, Price Sensitivity, Key Features, Ascendix Concept, Integrations, Revenue Model, and Competitor Gaps."],
+      ["p.21", "15 Untapped Plant Health, Safety & Chemical Hygiene Niches", "industrial EHS & chemical compliance analyst", "Analyze 15 untapped niches in factory chemical handling safety, PPE compliance, dye-kitchen automation, and occupational health aligned with {{OFFER}}. Present in a structured table with target audience, tech readiness, and retainer pricing tiers."],
+      ["p.22", "20 High-Margin Advisory Niches for Tier-1 LEED/Platinum Textile Groups", "enterprise manufacturing advisor", "List 20 high-margin advisory niches targeting top-tier LEED-certified textile conglomerates and large composite groups in Bangladesh. Identify C-suite emotional drivers (global reputation, buyer nomination prestige, margin protection), upsell paths into {{OFFER}}, and executive branding tactics in a table."],
+      ["p.22", "15 Emerging Cross-Border Sourcing & Buying-House Advisory Markets", "global apparel sourcing researcher", "Research 15 emerging advisory opportunities serving international buying houses, liaison offices in Dhaka, and remote overseas apparel brands sourcing from Bangladesh. Present in a table with pain points, diagnostic/retainer offer, pricing, and partnership strategy."],
+      ["p.22", "25 Underserved Sub-Sectors in Garment Accessories, Trims & Sewing Thread", "trims & sewing-thread specialist", "Identify 25 underserved micro-niches across industrial sewing thread, zipper/button trims, elastic, labels, and specialty yarn dyeing. Suggest 1 diagnostic product and 1 consulting service per niche in a detailed table leveraging Shalim Sharder's deep sewing-thread plant leadership."],
+      ["p.22", "15 Workforce Upskilling & Dye-House Lab Competency Niches", "textile technical training analyst", "Find 15 high-ROI technical competency niches for factory lab chemists, shift dyers, and QA officers (shade matching, CMC ΔE tolerances, MRSL chemical screening). Present in a structured table with learner profile, desired plant outcomes, and corporate pricing."],
+      ["p.22-23", "20 Industrial Finance, Costing & Working-Capital Recovery Micro-Niches", "industrial finance & costing consultant", "Research 20 micro-niches in factory product costing, bill-of-materials (BOM) chemical variance, LC/working capital trapped in rejected lots, and chargeback prevention. Present in a table including common factory misconceptions and how Ascendix addresses them in marketing."],
+      ["p.23", "20 Machinery Longevity, Preventive Maintenance & Utility Efficiency Niches", "plant engineering & utility analyst", "List 20 untapped niches in dye-house machinery efficiency, boiler/steam optimization, heat recovery, and RFT longevity. Suggest 1 diagnostic audit and 1 ongoing monitoring retainer per niche in a comprehensive table."],
+      ["p.23", "15 Sustainable Fibers, Recycled Polyester & Bio-Auxiliaries Niches", "sustainable textile materials strategist", "Identify 15 niche markets within recycled yarns (rPET sewing thread), organic/BCI cotton dyeing, and bio-based chemical auxiliaries. Present 2 Ascendix advisory models per niche in a table leveraging both buyer compliance urgency and factual cost-impact data."],
+      ["p.23", "20 AI-Powered SOP & Factory Knowledge-Base Niches", "industrial knowledge-system researcher", "Research 20 emerging niches in AI-powered factory SOP digitization, bilingual (Bangla/English) operator work instructions, and CAPA knowledge bases. Present in a table with factory pain points, scalable digital asset, and retainer service."],
+      ["p.23-24", "15 Sub-Niches for Overseas Textile Buyers & Technical Sourcing Teams", "global technical sourcing advisor", "Identify 15 lucrative sub-niches helping overseas technical sourcing directors verify supplier capability, chemical compliance, and production reliability in Bangladesh without constant travel. Present in a table with pricing tiers and distribution platforms."],
+      ["p.24", "20 Niches in Factory Leadership Stress Reduction & Audit Readiness Peace-of-Mind", "executive advisory strategist", "List 20 high-stress operational triggers for Factory MDs and Compliance Heads (unannounced buyer audits, shipment holds, sudden RSL failures) where Ascendix delivers 'verified technical proof and peace of mind' via {{OFFER}}. Present in a structured table."],
+      ["p.24", "15 Promising Niches in Lab Testing Optimization & Instrument Calibration Workflows", "textile lab & QC technology specialist", "Generate 15 promising niches in in-house textile physical/chemical lab workflow optimization, spectrophotometer shade-data management, and third-party retest reduction (respecting Ascendix's non-lab-testing SOW boundary). Present in a table."],
+      ["p.24", "20 Fast-Growing Niches in Global Buyer Factory Visits & Nomination Roadshows", "B2B buyer-nomination strategist", "Identify 20 high-value advisory niches preparing Bangladesh factories for visiting EU/US buyer technical delegations and nomination audits. Present in a table with buyer persona, audit style, Ascendix pre-audit diagnostic, and pricing."],
+      ["p.24", "15 Profitable Niches in Dye-House OEE & Batch-Cycle Performance Optimization", "manufacturing performance optimization expert", "List 15 profitable niches in dye-house Overall Equipment Effectiveness (OEE), right-first-time (RFT) dyeing, and rapid shade-correction workflows. Suggest 1 diagnostic toolkit and 1 transformation retainer per niche in a table."],
+      ["p.24-25", "20 High-Demand Niches in ZDHC Gateway, HIGG FEM & OEKO-TEX Readiness", "textile certification-readiness advisor", "Identify 20 high-demand niches where factories struggle with technical preparation for ZDHC StZ V2, Higg FEM chemical modules, and OEKO-TEX/GOTS documentation (clearly framed as readiness consulting, not certification issuance). Present in a table."],
+      ["p.25", "15 Promising Niches in Factory Cost-Accounting & Margin-Leak Education for MDs", "industrial financial education strategist", "Generate 15 executive briefing and diagnostic niches teaching next-gen factory directors and second-generation mill owners how to spot hidden dye-house and thread profit leaks. Present in a table with curriculum/diagnostic outline and CLV strategy."],
+      ["p.25", "20 Profitable Niches in Smart Dye-House Upgrades & MES/ERP Data Readiness", "Industry 4.0 textile consultant", "List 20 profitable niches helping factories clean and structure their shop-floor batch, recipe, and quality data before buying expensive ERP/MES systems. Recommend 1 data-readiness audit and 1 advisory service per niche in a table."],
+      ["p.25", "15 Emerging Niches in AI-Assisted Merchandising & Technical Spec Verification", "apparel technical merchandising analyst", "Identify 15 emerging niches where AI + textile engineering can prevent costly spec misunderstandings between brand tech-packs and factory floor execution. Present in a table."],
+      ["p.25", "20 Lucrative Concierge Advisory Niches for Ultra-High-Volume Export Exporters", "executive boardroom advisor", "List 20 bespoke, boardroom-level technical advisory niches for $50M–$500M+ apparel export groups in Bangladesh. Recommend 1 flagship diagnostic and 1 concierge retainer per niche in a table."],
+      ["p.25-26", "15 Profitable Niches Supporting Expat & Visiting Technical Directors in Bangladesh", "international manufacturing operations advisor", "Generate 15 specialized support and diagnostic niches helping expat COOs, visiting technical directors, and multinational joint-venture mills in Bangladesh align local floor execution with global KPIs. Present in a table."],
+      ["p.26", "20 High-Demand Niches in Process Bio-Hacking: Enzyme Washing & Low-Temp Dyeing", "wet-processing chemical engineer", "Identify 20 high-demand technical optimization niches in low-temperature dyeing, enzymatic scouring/bio-polishing, salt-free/low-salt reactive dyeing, and waterless/low-liquor technologies. Present in a table."],
+      ["p.26", "15 Underserved Micro-Niches in Specialty Industrial Threads (Footwear, Auto,Denim)", "specialty sewing-thread industry analyst", "Identify 15 underserved micro-niches in high-performance sewing threads (denim heavy-stitch, footwear, leather goods, flame-retardant, core-spun/textured threads) where Engr. Shalim Sharder's 22+ years of thread plant expertise creates an unbeatable moat. Present in a table."],
+      ["p.26", "15 Trending Topics in Sustainable Fashion Supply Chains & Traceability", "sustainable apparel supply-chain analyst", "Analyze the top 15 trending technical topics in sustainable fashion supply chains (MRSL v3.1, StZ V2, PFAS phase-out, micro-fiber shedding, scope 3 emissions). Suggest 1 productized Ascendix diagnostic and 1 LinkedIn authority strategy for each in a table."],
+      ["p.26", "12 High-Growth B2B Industrial Knowledge & Diagnostic Opportunities (5-Year Horizon)", "industrial foresight strategist", "Research 12 high-growth technical advisory and AI-diagnostic opportunities in the South Asian textile sector over the next 5 years. Present in a table with target factory profile, monetization model, competition level, and automation tool."]
+    ];
+
+    // Section 08B: Product Creation & Content Marketing (Pages 27-36) -> 50 prompts
+    const PRODUCT_SPECS = [
+      ["p.27", "1. Five Productized Diagnostic & Toolkit Concepts for Ascendix", "Act as a B2B industrial product innovation consultant. Based on Ascendix Consulting's textile, yarn dyeing, sewing thread, and RMG compliance niche, generate FIVE unique productized diagnostic or toolkit concepts that complement {{OFFER}} and solve major factory MD/GM pain points. Include: DELIVERABLE TYPE, MAIN FEATURES, EVIDENCE-GRADED DIFFERENTIATORS, and ESTIMATED MARKET DEMAND in Bangladesh."],
+      ["p.27", "2. Deep Feature Expansion for Offer C1 & 30-Day Audit Deliverables", "Act as a professional technical consulting product designer. Take {{OFFER}} and create a DETAILED DELIVERABLE & FEATURE LIST. For each component (e.g., Observed/Documented/Inferred Cause Map, ZDHC StZ V2 Gap Scorecard, Financial Leakage Calculator, 90-Day CAPA Roadmap), explain: FACTORY BENEFIT, ENGINEERING DESIGN APPROACH, and DELIVERY EFFORT. Include 3 rare features not found in generic audit reports."],
+      ["p.27", "3. Market Gap Identification vs. Traditional Textile Auditors & Chemical Vendors", "Analyze EXISTING compliance audits, lab test reports, and chemical supplier advice in the Bangladesh textile sector and identify GAPS where factories still suffer repeat RSL/MRSL failures and re-dyeing leaks. Suggest FIVE productized Ascendix deliverables to fill these gaps with TARGET PERSONA, KEY FEATURES, and COMPETITIVE ADVANTAGES."],
+      ["p.28", "4. Trend-Aligned Diagnostic Assets (Feb 2027 ZDHC StZ V2 & Buyer Nominations)", "Analyze CURRENT TRENDS in global apparel sourcing (Feb 1, 2027 ZDHC Supplier to Zero V2 deadline, PFAS bans, shrinking buyer vendor lists, rising Bangladesh gas/power costs) and suggest FIVE high-impact diagnostic assets for Ascendix Consulting that align with {{OFFER}}."],
+      ["p.28", "5. 12-Month Factory Compliance & Dye-House KPI Executive Planner (PDF/Sheet)", "Act as an industrial operations designer. Create a detailed blueprint for a 12-Month Factory Chemical Compliance & Profit-Leak Control Planner (PDF + Google Sheet) branded for Ascendix Consulting (ascendixbd.com). Include monthly RSL/MRSL audit calendars, ZDHC StZ V2 milestone trackers, weekly RFT% and re-dyeing logs, and CAPA review checklists to use as a high-authority lead magnet for {{OFFER}}."],
+      ["p.28", "6. 50-Page Executive Playbook: 'From Thread to Trust — Stopping Hidden Dye-House Leaks'", "Act as Engr. Md Shalim Sharder (BUTEX Textile Engineer, MBA in Industrial Finance, 22+ years experience). Outline a 50-page authoritative executive guide for Factory MDs and GMs titled 'From Thread to Trust: Eliminating Repeat Chemical Failures & Hidden Dye-House Profit Leaks Before the 2027 ZDHC StZ V2 Deadline.' Include chapter breakdowns, self-audit scorecards, evidence-grading rules, and natural CTAs to book {{OFFER}}."],
+      ["p.29", "7. 50 Printable Dye-House & Chemical Store SOP / Troubleshooting Cards", "Act as a senior wet-processing engineer. Design a set of 50 printable shop-floor SOP & Repeat-Failure Troubleshooting Cards for dye-house shift engineers and chemical storekeepers (covering pH/alkali dosing, wash-off temperature control, cross-contamination prevention, MRSL lot verification, and shade repeatability). Include layout structure and how Ascendix uses them inside {{OFFER}}."],
+      ["p.29", "8. 90-Day CAPA & Buyer Audit Readiness Tracker Logbook", "Design a 90-Day Printable & Digital CAPA (Corrective and Preventive Action) Logbook for export textile compliance managers preparing for H&M, Kontoor, BESTSELLER, and ZDHC StZ V2 reviews. Include daily chemical store checks, root-cause evidence grading [Observed/Documented/Inferred], retest cost logs, and weekly management sign-offs branded for Ascendix Consulting."],
+      ["p.29", "9. 12-Week Thread-to-Trust Transformation Tracker (Production, QC & Sales)", "Create a 12-week digital implementation tracker tailored for factories undergoing Ascendix's 90-Day Thread-to-Trust System Transformation. Include weekly RFT% charts, shade ΔE variance trackers, chemical inventory conformance logs, and buyer nomination dossier milestones."],
+      ["p.30", "10. Industrial Finance Profit-Leak & Retest Cost Calculator Template", "Design a 12-month Industrial Finance Profit-Leak & Chemical Retest Cost Tracker (Google Sheets / Excel) for Factory CFOs and MDs. Include logs for third-party lab retest fees, shipment hold demurrage/air-freight penalties, re-dyeing utility/chemical waste, and margin recovery projections tied to {{OFFER}}."],
+      ["p.30", "11. Chemical Store & MRSL Inventory Master Organizer", "Create a comprehensive Chemical Store & ZDHC MRSL Conformance Organizer for dyeing and washing plants. Include SDS/TDS expiry trackers, lot-to-batch traceability logs, positive-list verification checklists, and contamination hazard icons, with a CTA to book Ascendix's C1 Repeat-Failure Diagnostic."],
+      ["p.30", "12. 6-Month Global Buyer Nomination & Technical Dossier Readiness Planner", "Develop a 6-month step-by-step Buyer Nomination Readiness Planner for textile and sewing-thread mills aiming to win official approvals from global brands (like H&M, Kontoor Brands, BESTSELLER). Include lab accreditation checklists, RFT stability proofs, chemical management scorecards, and executive presentation timelines."],
+      ["p.30", "13. 16-Week Junior Textile Engineer & Lab Chemist Onboarding Planner", "Design a 16-week structured technical onboarding and competency tracker for factory lab chemists and junior dyeing engineers. Include shade-matching calibration tests, RSL/MRSL hazard checkpoints, and SOP adherence audits."],
+      ["p.30-31", "14–15. 10 Evergreen + Trending LinkedIn Post Ideas for Ascendix Consulting", "Generate 10 authoritative LinkedIn post ideas for Engr. Md Shalim Sharder (Ascendix Consulting) that combine urgent 2026–2027 industry triggers (Feb 1, 2027 ZDHC StZ V2 deadline, rising utility costs, repeat RSL failures) with evergreen dye-house and sewing-thread engineering wisdom. Include a scroll-stopping technical hook, visual diagram concept, and low-friction CTA to https://ascendixbd.com/."],
+      ["p.31", "16. 5-Day Cold-to-Warm Executive Email Sequence for Factory MDs & GMs", "Create a 5-day executive email sequence for converting cold/warm factory decision-makers into booking a 27-minute discovery call for {{OFFER}}. Include subject lines, preview text, and technical storytelling grounded in 22+ years of floor-to-boardroom experience. Respect all SOW exclusions and avoid pushy sales hype."],
+      ["p.31", "17. 30-Day Short-Form Video / LinkedIn Native Video Calendar for Factory Leaders", "Develop a 30-day short-form technical video calendar (LinkedIn Video / YouTube Shorts / WhatsApp status) targeting next-gen textile directors, dyeing GMs, and compliance managers. Include daily 45-second technical breakdowns, 3-second floor-problem hooks, and interactive polls."],
+      ["p.31", "18. 5 LinkedIn/Meta Ad Variations for Limited-Slot Diagnostic Intake", "Write 5 B2B ad variations promoting Ascendix Consulting's limited monthly intake for {{OFFER}} (capped to protect founder-led floor quality). Include 1 version focused on financial cost of repeat RSL retests, 1 on Feb 1 2027 ZDHC StZ V2 urgency, 1 on 22+ years & 3 brand nominations proof, 1 on dye-house profit leaks, and 1 on executive peace of mind. Keep headlines under 7 words."],
+      ["p.31", "19. 7 LinkedIn Carousel / WhatsApp Status Slide Sequences", "Create 7 multi-slide visual sequences (3–5 slides each) to educate factory owners and compliance heads on {{OFFER}}. Follow a strict progression: Technical Hook -> Floor Root-Cause Value -> Verified Engineering Methodology -> Low-Friction CTA to ascendixbd.com."],
+      ["p.31-32", "20. 5 High-Converting 30-Second Technical Video Scripts", "Write 5 high-converting 30-second video scripts for Engr. Md Shalim Sharder introducing {{OFFER}}. Each script must include: (1) A 3-second hook addressing repeat RSL failures or re-dyeing margin leaks, (2) A relatable dye-house/compliance floor scenario, (3) How Ascendix's evidence-graded diagnostic isolates root causes in 3 weeks, (4) Immediate financial/audit benefit, and (5) Clear CTA to request a diagnostic call at ascendixbd.com."],
+      ["p.32", "21. Complete 4-Part B2B Email Sequence for Selling Offer C1 / 30-Day Audit", "Create a 4-part B2B email marketing sequence for selling {{OFFER}}. Requirements: Subject lines under 50 characters without clickbait; logical engineering flow (Problem -> Root-Cause Diagnostic -> Evidence-Graded Deliverables -> Clear Next Step). Email 1: Cost of repeat RSL failures & re-dyeing; Email 2: How {{OFFER}} works & SOW clarity; Email 3: Floor-to-boardroom track record (22+ yrs, 3 brand nominations); Email 4: Monthly diagnostic slot availability during our 14:00–16:00 GMT publishing/outreach window."],
+      ["p.32", "22. 7-Day LinkedIn Authority Posting Calendar for Diagnostic Slot Opening", "Develop a 7-day LinkedIn posting calendar for promoting a monthly diagnostic intake slot for {{OFFER}}. For each day specify: format (technical carousel, root-cause diagram, text post, poll), concise engineering caption with CTA, 5–7 relevant B2B textile hashtags, and optimal posting time (aligned with 14:00–16:00 GMT window)."],
+      ["p.32", "23. 10 Attention-Grabbing B2B Ad Headlines (<40 Characters)", "Write 10 high-authority B2B ad headlines for {{OFFER}} targeting textile factory owners and compliance heads. Requirements: Under 40 characters; zero vague claims; directly mention RSL failures, StZ V2, re-dyeing leaks, or buyer nominations; vary between questions, engineering statements, and numbers."],
+      ["p.32-33", "24. 3 Complete Google Search Ads for High-Intent Textile Compliance Queries", "Create 3 complete Google Search ads for {{OFFER}} targeting queries like 'ZDHC StZ V2 consultant Bangladesh', 'RSL MRSL failure root cause textile', and 'dyeing factory cost reduction consultant'. Include 3 headlines (max 30 chars) and 2 descriptions (max 90 chars) per ad ending with 'Book a Diagnostic Call'."],
+      ["p.33", "25. 3-Month Omnichannel Technical Content Strategy (Awareness to Diagnostic Call)", "Write a comprehensive 3-month B2B content strategy for Ascendix Consulting covering technical LinkedIn articles, root-cause diagrams, short video briefings, and downloadable checklists—mapping each asset from problem awareness to booking {{OFFER}} on ascendixbd.com."],
+      ["p.33", "26. Industry Association, Testing Lab & Trade Media Partnership Plan", "Develop a 90-day strategic B2B partnership and co-marketing plan for Ascendix Consulting identifying ideal ecosystem partners (BUTEX alumni networks, textile trade journals, non-competing testing lab educational webinars, machinery/chemical technical forums) with outreach scripts and KPIs."],
+      ["p.33", "27. Retargeting Content Funnel for ascendixbd.com Visitors", "Create a B2B retargeting funnel for factory executives who visited https://ascendixbd.com/ or downloaded a checklist but haven't booked a diagnostic call. Include audience segmentation, technical objection-handling creatives (confidentiality/NDA, SOW boundaries, ROI), and scaling rules."],
+      ["p.33", "28. Ascendix Brand Storytelling Guide: 'From Thread to Trust'", "Build a comprehensive brand storytelling guide for Ascendix Consulting and Engr. Md Shalim Sharder. Outline the origin story (22+ years from the dye-house floor up across 5 manufacturers, BUTEX engineering + MBA finance, winning H&M, Kontoor Brands, and BESTSELLER approvals), core philosophy ('Factory owners and global brands don't just buy a product. They buy verified technical proof and peace of mind'), and how to translate this into website copy, LinkedIn posts, and executive proposals."],
+      ["p.33", "29. 12-Week Technical Content Calendar Aligned with Buyer Sourcing Seasons", "Write a 12-week content strategy of deep-dive technical articles, LinkedIn carousels, and executive emails aligned with global apparel buying seasons, ZDHC StZ V2 deadlines, and factory budget cycles to drive inquiries for {{OFFER}}."],
+      ["p.34", "30. 6-Month LinkedIn & Search Paid Promotion Roadmap (Phase-2 Scaling)", "Develop a 6-month B2B paid promotion roadmap for Ascendix Consulting (for use once organic pilot validation is complete). Include audience targeting (Textile MDs, GMs, Compliance Heads), A/B testing for technical lead magnets, budget caps, KPIs, and contingency rules."],
+      ["p.34", "31. Technical Industry Voices & Alumni Co-Publishing Plan", "Create a detailed collaboration plan with respected textile professors, BUTEX alumni leaders, sustainability directors, and textile media editors to co-publish technical insights that drive high-trust referrals for {{OFFER}}."],
+      ["p.34", "32. New Diagnostic Offer Launch Blueprint (6-Week Sprint)", "Design a 6-week launch campaign blueprint for introducing {{OFFER}} to a curated list of 30–50 target factories. Include private diagnostic question testing, warm network briefings, LinkedIn technical teardown series, and direct discovery call invitations."],
+      ["p.34", "33. Zero-Ad-Spend Multi-Channel Organic Authority Framework", "Prepare an organic growth framework for Ascendix Consulting across LinkedIn, WhatsApp executive broadcasts, email, and ascendixbd.com SEO, incorporating the 14:00–16:00 GMT publishing window and a sustainable 10–15 hr/week solo-founder workflow."],
+      ["p.34", "34. Competitor Deep-Dive & Positioning Differentiation Plan", "Write a competitive analysis plan comparing Ascendix Consulting against (1) Big-4/generic management consultants, (2) social/chemical audit bodies, and (3) freelance technicians—highlighting how Ascendix's evidence-graded engineering + industrial finance model wins on trust and speed."],
+      ["p.34", "35. 12-Month Textile Industry & Compliance Calendar (2026–2027)", "Build a 12-month marketing and outreach calendar mapping major textile events, buyer audit windows, BGMEA/BKMEA milestones, and the Feb 1, 2027 ZDHC StZ V2 enforcement deadline with tailored campaign themes for {{OFFER}}."],
+      ["p.34-35", "36. Client Retention & Diagnostic-to-90-Day-Flagship Ascension System", "Create a complete client retention and ascension system moving factories from the 3-week C1 Diagnostic or 30-Day Audit into the 90-Day Thread-to-Trust System Transformation and Ongoing AI & Sourcing Retainer, including 30/60/90-day CAPA check-ins."],
+      ["p.35", "37. Pilot Diagnostic Beta-Testing & Case-Study Capture Blueprint", "Develop a pilot launch blueprint detailing how to secure 2–3 pilot factories for {{OFFER}}, capture rigorous baseline vs. post-diagnostic metrics in the Evidence Register (EV-NNN), obtain written client permission for anonymized/named case studies, and turn results into sales assets."],
+      ["p.35", "38. Competitor Gap Analysis: Why Factories Fail Repeat RSL Tests Despite Audits", "Create a detailed gap analysis explaining why export factories continue suffering repeat RSL/MRSL failures and shade rejections despite having certificates and lab reports—and position {{OFFER}} as the missing root-cause engineering bridge."],
+      ["p.35", "39. Integrated LinkedIn, Google Search & WhatsApp Executive Funnel", "Design an integrated B2B outreach and content strategy connecting LinkedIn technical authority posts, high-intent Google Search landing pages on ascendixbd.com, and direct WhatsApp executive follow-ups (+880 1711 596439)."],
+      ["p.35", "40. Customer Hero Journey Framework: The Factory MD & Dye-House GM", "Build a B2B storytelling framework where the Factory MD / Dye-House GM is the hero overcoming hidden margin leaks and buyer compliance threats, and Ascendix Consulting is the floor-tested engineering guide providing the Thread-to-Trust roadmap."],
+      ["p.35", "41. High-Converting B2B Lead Generation Funnel (Self-Audit to Discovery Call)", "Develop a lead-generation funnel for https://ascendixbd.com/ featuring a '10-Point Repeat-Failure & Profit-Leak Self-Assessment' lead magnet, landing page copy, 5-email technical nurture sequence, and discovery call booking flow for {{OFFER}}."],
+      ["p.35", "42. Ecosystem Referral Partner Playbook (Dyes/Chemical & Testing Specialists)", "Create a referral partnership plan for building ethical, non-conflicting referral relationships with independent textile specialists, ERP implementers, and sustainability advisors who interact with factories needing {{OFFER}}."],
+      ["p.35", "43. Pre-Deadline Campaign Strategy: Countdown to Feb 1, 2027 ZDHC StZ V2", "Outline a high-urgency educational and diagnostic campaign aligned with the February 1, 2027 ZDHC Supplier to Zero (StZ) V2 transition, helping factories close foundational/progressive chemical gaps via {{OFFER}}."],
+      ["p.35-36", "44. Value-Ladder & Upsell Framework (C1 -> 30-Day -> 90-Day -> Retainer)", "Create a structured B2B ascension framework mapping customer triggers that move a factory client from the bounded C1 Repeat-Failure Diagnostic into the 90-Day Thread-to-Trust Transformation and Ongoing AI Automation Retainer."],
+      ["p.36", "45A. 12-Month LinkedIn Authority Roadmap for Engr. Md Shalim Sharder", "Develop a 12-month LinkedIn content roadmap with monthly technical themes (RSL/MRSL root causes, RFT dyeing, sewing-thread quality, industrial finance costing, buyer nomination dossiers), post formats, and quarterly KPI review checkpoints."],
+      ["p.36", "45B. Segmented Lead Nurturing Sequence by Factory Persona", "Design a segmented email and WhatsApp lead-nurturing flow tailored to 3 distinct personas: (1) Factory Owner/MD (focused on P&L, chargebacks & buyer nominations), (2) Dyeing/Plant GM (focused on RFT%, re-dyeing & floor SOPs), and (3) Head of Compliance (focused on RSL/MRSL & ZDHC StZ V2)."],
+      ["p.36", "46. Quarterly Executive Briefing & Diagnostic Promotion Calendar", "Build a quarterly B2B promotion calendar detailing key fiscal and sourcing dates, executive roundtable webinars, limited diagnostic slot announcements, and conversion metrics."],
+      ["p.36", "47. Client Onboarding & Pre-Site-Visit Data Collection Experience", "Create a frictionless client onboarding workflow for {{OFFER}} once the 1-page SOW (with 15% VAT & NDA) is signed and advance payment clears—covering pre-visit chemical inventory/test-report intake checklists, 2-day factory walk scheduling, and stakeholder alignment."],
+      ["p.36", "48. Crisis & Scope-Boundary Communication Playbook for Consulting Engagements", "Develop a professional communication playbook covering sensitive consulting scenarios: handling confidential RSL failure discoveries, reinforcing SOW exclusions (no guaranteed lab passes or legal/certification claims), managing uncooperative floor staff, and protecting client data under NDA."],
+      ["p.36", "49. Executive Peer-to-Peer Referral Program for Factory Owners", "Create a dignified, high-trust B2B referral program encouraging satisfied Factory MDs and GMs to introduce Ascendix Consulting to non-competing peer mills or supply-chain partners."],
+      ["p.36", "50. Content Distribution & Repurposing Engine (1 Technical Note -> 5 Assets)", "Develop a lean content distribution workflow turning 1 deep technical diagnostic insight from Engr. Shalim Sharder into a LinkedIn long-form post, a 5-slide visual diagram carousel, a newsletter note, a WhatsApp executive briefing PDF, and an ascendixbd.com insight page."]
+    ];
+
+    // Section 08C: Make Your Sales Fast (Pages 37-46) -> 50 prompts
+    const SALES_SPECS = [
+      ["p.37", "1. Consultative Discovery Call Script (27-Min 8-Question Diagnostic Map)", "Write a consultative B2B discovery call script for Engr. Md Shalim Sharder speaking with a Factory MD, Dyeing GM, or Compliance Head about {{OFFER}}. Follow Ascendix's 27-minute discovery discipline: open with peer-level engineering rapport, ask 8 diagnostic questions to uncover repeat RSL failures or hidden re-dyeing leaks, quantify financial impact from their own records, and transition to a scoped SOW without premature price-dumping."],
+      ["p.37", "2. High-Authority Service Page Description for ascendixbd.com", "Create a compelling service description for {{OFFER}} on https://ascendixbd.com/ that goes beyond listing deliverables—painting a clear picture of the floor-to-boardroom transformation: moving from firefighting surprise buyer holds and margin leaks to verified technical proof, audit readiness, and peace of mind."],
+      ["p.37", "3. Executive Email Invitation for Monthly Diagnostic Intake Slot", "Write a high-open-rate executive email offering one of Ascendix Consulting's limited monthly slots for {{OFFER}}. Open with a relatable dye-house or RSL retest cost observation, bullet the 5 tangible deliverables, address confidentiality (NDA) and SOW clarity directly, and close with a single CTA to book a 20-minute diagnostic intake call."],
+      ["p.37-38", "4. 6-Slide LinkedIn Carousel: 'The Hidden Cost of Repeat RSL Failures & Re-Dyeing'", "Develop a 6-slide LinkedIn carousel post educating factory owners on a compounding profit leak they often underestimate (how a 4% re-dyeing rate or recurring MRSL failure silently erodes 15–25% of net order margin). Position {{OFFER}} as the fastest root-cause diagnostic."],
+      ["p.38", "5. Evidence-Graded Case Study & Client Endorsement Template", "Write a structured B2B case study and client testimonial template for Ascendix Consulting that sounds authentic to a Bangladesh Factory MD or GM. Include baseline floor problem, evidence-graded root causes identified [Observed/Documented/Inferred], quantified cost recovery, and a compliance note requiring written client sign-off before external publication."],
+      ["p.38", "6. Follow-Up Message for Prospects Who Visited ascendixbd.com Intake Form", "Create a respectful, high-authority follow-up email/WhatsApp message for factory executives who reviewed {{OFFER}} on ascendixbd.com but haven't scheduled their call. Remind them of the compounding cost of unaddressed floor leaks or the approaching Feb 1, 2027 ZDHC StZ V2 deadline, and offer a complimentary 15-minute preliminary scope check."],
+      ["p.38", "7. 45-Second LinkedIn Native Video Script: Floor-to-Boardroom Proof", "Draft a 45-second video script for Engr. Md Shalim Sharder standing in an industrial/executive setting. Start with a bold pattern-interrupting engineering truth about why buyer nominations are won or lost on the dye-house floor, explain how {{OFFER}} delivers root-cause proof in 3–4 weeks, and end with a direct CTA to ascendixbd.com."],
+      ["p.38", "8. Pre-Launch Teaser Post for New ZDHC StZ V2 & RSL Diagnostic Cohort", "Write a LinkedIn teaser post announcing that Ascendix Consulting is opening 2 private diagnostic slots next month for {{OFFER}}, highlighting the Feb 1, 2027 ZDHC StZ V2 readiness scorecard and inviting MDs/Compliance Heads to request early priority via DM or ascendixbd.com."],
+      ["p.38", "9. High-Converting Landing Page Headline & Subheadline Combinations", "Develop 5 authoritative landing page headline and subheadline combinations for https://ascendixbd.com/ promoting {{OFFER}}. Promise a specific, credible industrial outcome backed by 22+ years of BUTEX textile engineering and 3 global brand nominations without hype or forbidden guarantees."],
+      ["p.38", "10. High-Impact Follow-Up for Warm Prospects After Discovery Call", "Write a high-impact follow-up message for a factory decision-maker who completed a discovery call for {{OFFER}} and received the 1-page SOW, addressing the most common delay ('our team is busy with current shipments') by showing how the 2-day non-intrusive factory walk saves their team weeks of firefighting."],
+      ["p.38-39", "11. 60-Second Executive Overview Video Script for ascendixbd.com", "Create a 60-second executive overview video script for https://ascendixbd.com/ highlighting the top 3 unique advantages of {{OFFER}} (floor-tested BUTEX engineering + MBA finance lens, evidence-graded root-cause mapping, and clear 90-day CAPA roadmap) with a clear CTA to request a diagnostic call."],
+      ["p.39", "12. 5-Slide LinkedIn Carousel: '5 Deliverables Inside Our Repeat-Failure Diagnostic'", "Write copy for a 5-slide LinkedIn carousel breaking down the exact deliverables of {{OFFER}} (1: Graded Cause Map, 2: RSL & StZ V2 Gap Scorecard, 3: Financial Leakage Model, 4: 90-Day CAPA Plan, 5: Executive Readout & How to Book)."],
+      ["p.39", "13. Comparison Matrix: Ascendix vs. Generic Consultants vs. Lab Reports Alone", "Develop a clear B2B comparison chart placing Ascendix Consulting's {{OFFER}} alongside (A) Standard 3rd-Party Lab Fail Reports (which tell you WHAT failed, not WHY on the floor) and (B) Generic Management Consultants (who lack 22+ years of dye-house & sewing-thread chemistry experience)."],
+      ["p.39", "14. Hero Section Value Proposition & CTA Microcopy for ascendixbd.com", "Craft refined hero section headlines, subheadlines, proof-bar bullets, and diagnostic intake CTA button microcopy for https://ascendixbd.com/ tailored to convert visiting Factory MDs and Global Sourcing Directors."],
+      ["p.39", "15. Long-Form Consultative Sales Email to Factory Managing Directors", "Write a long-form, boardroom-grade consultative email to an export Factory Managing Director introducing {{OFFER}}. Open with the margin squeeze between rising Bangladesh energy/chemical costs and strict EU/US buyer compliance, share Engr. Shalim Sharder's floor-to-boardroom track record, outline the bounded diagnostic deliverables, and invite them to a confidential 20-minute call."],
+      ["p.39", "16. LinkedIn Sponsored Post Primary Text for Factory Decision-Makers", "Create a LinkedIn ad primary text for {{OFFER}} that hooks textile executives in the first line with a sharp operational question, explains the financial cost of repeat retests and re-dyeing, highlights Shalim Sharder's 22+ years & 3 brand nominations (H&M, Kontoor, BESTSELLER), and ends with a direct CTA."],
+      ["p.39-40", "17. 30-Second Problem–Root-Cause–CTA Video Script", "Write a 30-second vertical video script for {{OFFER}} following a strict Problem (repeat RSL/shade failure) -> Root-Cause Engineering Solution (Ascendix diagnostic) -> CTA (ascendixbd.com) structure."],
+      ["p.40", "18. Concise WhatsApp Executive Follow-Up Templates (<160 Characters)", "Craft 5 concise, respectful WhatsApp executive follow-up messages (under 160 characters each) that Engr. Md Shalim Sharder can send from +880 1711 596439 to warm factory contacts regarding {{OFFER}}."],
+      ["p.40", "19. Post-Diagnostic Ascension Proposal Copy (30-Day/C1 -> 90-Day Flagship)", "Write persuasive ascension proposal copy presented at the end of the 60–90 minute Executive Readout of {{OFFER}}, positioning the 90-Day Thread-to-Trust System Transformation as the natural next phase to implement the 90-day CAPA plan and capture the identified financial savings."],
+      ["p.40", "20. High-Intent Google Search Ad Copy Set for Industrial Textile Consulting", "Create a set of Google Search Ads for {{OFFER}} with 3 high-intent headlines (30 chars max) and 2 descriptions (90 chars max) targeting factory owners searching for dyeing cost reduction, RSL failure solutions, and buyer nomination consulting."],
+      ["p.40", "21. 4-Frame Visual Executive Story Briefing (LinkedIn / WhatsApp Status)", "Write a 4-frame visual story concept for {{OFFER}}: Frame 1: Intriguing floor cost question; Frame 2: Root-cause engineering visual; Frame 3: 22+ years & 3 global brand nominations proof; Frame 4: Limited monthly diagnostic slot CTA."],
+      ["p.40-41", "22. Retargeting Video/Message Script for Unfinished Diagnostic Intake Forms", "Craft a retargeting message script aimed at factory executives who visited https://ascendixbd.com/#contact but didn't submit the diagnostic intake form. Address confidentiality (mutual NDA before site walk), clear SOW boundaries, and zero obligation on the initial 20-minute discovery call."],
+      ["p.41", "23. Industry Podcast / Webinar Guest Brief for Engr. Md Shalim Sharder", "Write a guest speaker collaboration brief for textile industry podcasts, BUTEX seminars, and sustainability webinars outlining 4 high-impact talking points on {{OFFER}}, Engr. Shalim Sharder's bio, and how attendees can access Ascendix's diagnostic resources."],
+      ["p.41", "24. Quarterly Cohort Announcement Post for LinkedIn", "Create an authoritative LinkedIn announcement post opening Ascendix Consulting's next quarterly intake for {{OFFER}}, emphasizing why we cap concurrent factory engagements to guarantee senior founder-led floor attention."],
+      ["p.41", "25. Diagnostic Intake Form & SOW Acceptance Reassurance Microcopy", "Write trust-building microcopy for the https://ascendixbd.com/ diagnostic intake form and 1-page Scope of Work (SOW) acceptance block—reassuring clients on strict NDA confidentiality, 15% VAT transparency, clear exclusions, and our 2-day non-disruptive factory walk protocol."],
+      ["p.41", "26. 5-Email High-Ticket Consultative Nurture Sequence for Factory Owners", "Act as a B2B industrial copywriter for {{OFFER}}. Write a 5-email sequence including subject lines, preview text, body, and CTA tailored for Bangladesh Textile MDs and Dyeing GMs, naturally incorporating Feb 1, 2027 ZDHC StZ V2 urgency and margin-recovery math."],
+      ["p.41", "27. 10 LinkedIn Authority Post Scripts Driving Direct DMs & Inquiries", "Act as a B2B LinkedIn growth & revenue strategist. Write 10 complete LinkedIn post scripts for Engr. Md Shalim Sharder promoting {{OFFER}}. Include a sharp technical hook, floor-tested engineering value, 22-year authority proof, and a direct CTA in each."],
+      ["p.41-42", "28. 50 Personalized LinkedIn & WhatsApp Outreach Messages by Factory Role", "Act as a B2B executive outreach specialist. Write 50 concise, personalized outreach messages (organized by persona: Yarn Dyeing MDs, Sewing Thread Plant Heads, Denim Washing Directors, RMG Compliance Heads, and Brand Sourcing Managers) to initiate diagnostic conversations for {{OFFER}}."],
+      ["p.42", "29. Conversion-Focused Landing Page Copy for Offer C1 & 30-Day Audit", "Act as a conversion-focused B2B landing page copywriter. Write full landing page copy for {{OFFER}} on https://ascendixbd.com/ including headline, subheadline, hidden profit-leak pain points, 5-deliverable breakdown, SOW exclusions/transparency block, founder authority bio, and diagnostic intake CTA."],
+      ["p.42", "30. B2B Consulting Funnel Optimizer (3 Diagnostic-to-Retainer Flows)", "Act as a B2B consulting funnel architect. Analyze Ascendix Consulting's service ladder and generate 3 optimized funnel flows (1: Compliance-Led via C1 StZ V2 Diagnostic; 2: Margin-Led via 30-Day Profit-Leak Audit; 3: Nomination-Led via Buyer Readiness Assessment) with email sequences and ascension triggers."],
+      ["p.42", "31. High-Ticket SOW Readout & Closing Call Script", "Act as a senior B2B consulting closer. Create a complete script for presenting the 1-page Scope of Work (SOW) and commercial pricing for {{OFFER}} after a successful discovery call—covering value framing against retest/re-dyeing losses, handling budget/timing objections, and securing signature + advance payment."],
+      ["p.42", "32. 5 Short-Form Technical Video Scripts (60–90 Seconds)", "Act as a technical video scriptwriter. Write 5 scripts (60–90 seconds) for LinkedIn/YouTube promoting {{OFFER}} that hook factory leaders in 3 seconds with a real dye-house or thread defect scenario and end with a clear CTA to ascendixbd.com."],
+      ["p.42", "33. 30+ Factory Owner & GM Objections with Engineering-Grade Rebuttals", "Act as a B2B manufacturing sales objection expert. Generate 30+ realistic objections from Bangladesh factory owners, dyeing GMs, and compliance managers regarding {{OFFER}} (e.g., 'Our chemical supplier already gives free advice', 'We already passed last year's audit', 'Can you guarantee we pass every future lab test?', 'Our floor team won't share real data') and write empathetic, engineering-grade rebuttals that respect our SOW boundaries."],
+      ["p.42", "34. Commercial Packaging & Pricing Architecture for Ascendix Offers", "Act as a B2B consulting pricing strategist. Analyze {{OFFER}} and the Bangladesh/South Asian export textile market, then structure 3 clear commercial scoping tiers (Single-Issue C1 Diagnostic Sprint, Full 30-Day Plant Profit-Leak Audit, 90-Day Flagship Transformation) with payment milestones (advance/readout), 15% VAT handling, and ROI framing."],
+      ["p.42", "35. 15-Touch Post-Readout Client Nurture & Repeat-Engagement Sequence", "Act as a B2B client account expansion expert. Write a 15-touch follow-up email and WhatsApp sequence over 6 months to nurture factories that completed an initial diagnostic—tracking their 90-day CAPA implementation and creating natural expansion into the 90-Day Transformation or AI Retainer."],
+      ["p.43", "36. Complete Downloadable Lead Magnet: 'The 15-Point Dye-House & RSL Profit-Leak Audit'", "Act as a technical lead magnet creator. Write a complete, downloadable PDF checklist/guide for https://ascendixbd.com/ titled 'The 15-Point Dye-House & RSL Repeat-Failure Self-Audit for Export Factories' that captures executive emails and transitions directly into booking {{OFFER}}."],
+      ["p.43", "37. 10 B2B Ad/Post Copies Using Ethical Executive Decision Triggers", "Act as a B2B behavioral copywriter. Write 10 LinkedIn/ad copies for {{OFFER}} using ethical executive decision triggers (regulatory deadline urgency for Feb 1 2027 StZ V2, cost-of-inaction math on retests, peer authority from 3 global brand nominations, and limited monthly founder capacity)."],
+      ["p.43", "38. 45-Minute Executive Webinar Script: 'Stopping Repeat RSL Failures & Margin Leaks'", "Act as a B2B technical webinar scriptwriter. Write a complete 45-minute executive webinar script for Engr. Md Shalim Sharder covering: Hook, The Hidden Math of Re-Dyeing & Retests, Why Traditional Audits Miss Floor Root Causes, Case Walkthrough of the Evidence-Graded Diagnostic Method, SOW Transparency, and CTA to book {{OFFER}}."],
+      ["p.43", "39. 20 WhatsApp & SMS Executive Follow-Up Sequences (Cold, Warm & Past Contacts)", "Act as a B2B WhatsApp executive communication specialist. Write 20 structured, non-spammy WhatsApp/SMS message sequences for {{OFFER}} across warm alumni contacts, inbound website leads, and post-call prospects—always requiring manual human approval before sending."],
+      ["p.43", "40. Diagnostic-to-Flagship Ascension & Cross-Sell Playbook", "Act as a B2B consulting revenue strategist. Write a complete set of ascension offers moving clients from {{OFFER}} into the 90-Day Thread-to-Trust System Transformation or Ongoing AI Automation & Sourcing Retainer, including readout transition scripts, proposal addendums, and FAQ responses."],
+      ["p.44", "41. 50 LinkedIn Connection Requests, Follow-Ups & Conversation Starters", "Act as a B2B LinkedIn outreach strategist for {{OFFER}}. Create 50 personalized connection requests, value-first follow-ups, and diagnostic conversation starters segmented by Factory MDs, Dyeing GMs, Sewing Thread Directors, Compliance Heads, and Brand Sourcing Leaders."],
+      ["p.44", "42. 10 Complete LinkedIn / Meta B2B Ad Sets with A/B Test Variations", "Act as a B2B performance ad copywriter for {{OFFER}}. Write 10 complete ad sets (primary text, headline, description, CTA) tailored to textile manufacturing executives, incorporating A/B test hooks around RSL/MRSL compliance vs. dye-house RFT margin recovery."],
+      ["p.44", "43. 10-Email Technical Nurture Sequence for Cold/Warm Factory Leads", "Act as a B2B email nurture expert for {{OFFER}}. Write a 10-email sequence educating factory decision-makers on evidence-graded root-cause analysis, ZDHC StZ V2 readiness, chemical store governance, and shade repeatability, guiding them to book a diagnostic call at ascendixbd.com."],
+      ["p.44-45", "44. Full Campaign Plan for Launching a New Diagnostic Cohort", "Act as a B2B campaign launch strategist for {{OFFER}}. Create a complete 4-week campaign plan coordinating LinkedIn authority posts, direct warm-network briefings, email sequences, ascendixbd.com landing page updates, and industry partner introductions."],
+      ["p.45", "45. Executive Proposal Addendum & Retainer Upgrade Copy", "Act as a B2B proposal copywriter. Write a series of modular proposal addendums offering existing diagnostic clients seamless upgrades into the 90-Day Thread-to-Trust Implementation or Ongoing AI KPI & CAPA Monitoring Retainer."],
+      ["p.45", "46. 10 Short-Form Video Scripts with Visual Cues from the Factory Context", "Act as a B2B industrial video strategist for {{OFFER}}. Create 10 complete 45–60 second video scripts including on-screen text cues, technical diagrams to hold up/display, and clear CTAs tailored for LinkedIn and YouTube."],
+      ["p.45-46", "47. 10-Message Post-Webinar / Post-Roundtable Executive Follow-Up Sequence", "Act as a B2B webinar follow-up specialist for {{OFFER}}. Write a 10-message email and WhatsApp sequence for factory executives who registered for or attended an Ascendix technical briefing—converting attendees into 27-minute discovery calls."],
+      ["p.46", "48. 5 Long-Form LinkedIn Authority Articles / Sponsored Posts (300–400 Words)", "Act as a senior technical copywriter for {{OFFER}}. Write 5 detailed 300–400 word LinkedIn authority posts using the Problem–Agitation–Root-Cause–Diagnostic framework targeting export factory owners and compliance heads."],
+      ["p.46", "49. 5 Full-Length YouTube Technical Briefing Scripts (5–7 Minutes Each)", "Act as a technical YouTube scriptwriter for Engr. Md Shalim Sharder. Write 5 full-length 5–7 minute video scripts deep-diving into: (1) Eliminating Repeat RSL/MRSL Failures, (2) Preparing for Feb 1 2027 ZDHC StZ V2, (3) Cutting Dye-House Re-Dyeing & Utility Leaks, (4) Winning Global Buyer Nominations (H&M/Kontoor/BESTSELLER lessons), and (5) Inside Ascendix's {{OFFER}}."],
+      ["p.46", "50. Master B2B Revenue & Client Acquisition Playbook for Ascendix Consulting", "Act as a world-class B2B industrial consulting growth mentor for Ascendix Consulting (https://ascendixbd.com/). Provide a complete, realistic, step-by-step client acquisition playbook for {{OFFER}} operating within a solo founder's 10–15 hr/week capacity—covering warm network activation, LinkedIn authority, 27-minute discovery calls, 1-page SOW closing, evidence register governance, and ascension to $10K–$30K/month."]
+    ];
+
+    // Section 08D: AI Prompts for Automation (Pages 47-61) -> 51 prompts
+    const AUTO_SPECS = [
+      ["p.47", "1. Automated Diagnostic Intake & Email Nurture Workflow", "Create a complete automated email follow-up workflow for leads submitting the diagnostic form on https://ascendixbd.com/ for {{OFFER}}. Include behavioral triggers, draft generation, and strict human-approval checkpoints before sending."],
+      ["p.47", "2. LinkedIn Publishing & Engagement Workflow (14:00–16:00 GMT Window)", "Design a semi-automated LinkedIn content scheduling, comment monitoring, and DM draft-generation workflow for Engr. Md Shalim Sharder promoting {{OFFER}} during the 14:00–16:00 GMT window—ensuring AI only drafts and never auto-publishes without human sign-off."],
+      ["p.47-48", "3. Multi-Source B2B Lead Capture & Opportunity Register (OPP-YYYY-NNN)", "Create an automated lead-capture and qualification workflow that routes inquiries from ascendixbd.com, LinkedIn, and WhatsApp into Ascendix's 10-stage Opportunity Register (OPP-YYYY-NNN) in Google Sheets/Notion with lead scoring by factory size and urgency."],
+      ["p.48", "4. Cold/Warm Outreach Draft & Follow-Up Tracker Automation", "Design an automated outreach tracking system for {{OFFER}} that prepares personalized email/WhatsApp drafts for target factories, tracks reply status, flags 3-touch follow-up reminders, and pauses immediately upon prospect response."],
+      ["p.48", "5. Executive Technical Webinar Registration & Follow-Up Automation", "Create an automated workflow for managing registrations, calendar invites, 24h/1h reminders, and post-briefing diagnostic call booking sequences for Ascendix Consulting's technical roundtables on {{OFFER}}."],
+      ["p.48", "6. Diagnostic Proposal & SOW Follow-Up Workflow", "Design an automated tracking and reminder workflow for prospects who received a 1-page Scope of Work (SOW) for {{OFFER}}—triggering value-reinforcement drafts, NDA status checks, and invoice reminders."],
+      ["p.48-49", "7. B2B Ad Campaign KPI Monitoring & Alert System", "Create an automated reporting and rule-based alert workflow for monitoring future LinkedIn/Google Search campaigns promoting {{OFFER}}, flagging cost-per-qualified-call anomalies and weekly ROI summaries."],
+      ["p.49", "8. Ascendix 10-Stage CRM & Opportunity Pipeline Automation", "Design a complete CRM automation workflow in Google Sheets/Notion/Airtable managing leads for {{OFFER}} across Ascendix's 10-stage funnel (from Lead Captured to Qualified Discovery Call, SOW Sent, Advance Paid, On-Site Walk, Readout Delivered, and Retainer Ascension)."],
+      ["p.49", "9. Technical Content Repurposing & Multi-Channel Queue Automation", "Create an automated workflow that takes 1 approved technical note from Engr. Shalim Sharder and generates draft LinkedIn posts, carousel outlines, newsletter copy, and ascendixbd.com blog drafts queued for human approval."],
+      ["p.49", "10. Website Diagnostic Triage & FAQ Assistant Workflow", "Design a structured intake triage assistant for https://ascendixbd.com/ that answers common questions about {{OFFER}}, enforces SOW exclusions (no lab testing guarantees or certification issuance), and routes qualified factory executives to book a discovery call."],
+      ["p.50", "11. Behavioral Lead Scoring & Executive Nurturing Workflow", "Create an automated lead-nurturing and scoring workflow for {{OFFER}} that tracks which technical guides a factory executive downloads (RSL/MRSL vs. Dye-House RFT vs. Buyer Nomination) and queues tailored follow-up drafts."],
+      ["p.50", "12. 27-Minute Discovery Call Scheduling & Pre-Call Brief Automation", "Design an automated booking workflow connecting ascendixbd.com/Calendly to Google Calendar, WhatsApp reminders, and an AI research agent that compiles a 1-page Pre-Call Factory Brief and 8-question discovery guide before every call."],
+      ["p.50", "13. B2B Ecosystem Referral Partner Tracking Workflow", "Create an automated referral tracking system to log introductions from industry peers, alumni, and technical partners for {{OFFER}}, tracking opportunity stage and sending scheduled gratitude updates."],
+      ["p.50-51", "14. Post-Readout Client Acceptance & Case-Study Permission Workflow", "Design an automated workflow triggered after the 60–90 minute Executive Readout of {{OFFER}} that sends the formal Acceptance Checklist (6 checkpoints), requests written permission for the Evidence Register (EV-NNN), and collects client testimonials."],
+      ["p.51", "15. Retainer Invoicing, Milestone Billing & 15% VAT Tracking Automation", "Create an automated billing and contract milestone workflow for {{OFFER}} and ongoing retainers—tracking advance invoices, readout completion payments, 15% VAT compliance, and 20% operating reserve allocation."],
+      ["p.51", "16. Post-Diagnostic 30/60/90-Day CAPA Check-In Automation", "Design an automated post-engagement workflow that schedules 30-, 60-, and 90-day CAPA implementation check-ins with factory clients after {{OFFER}}, naturally positioning the 90-Day Thread-to-Trust Transformation."],
+      ["p.51-52", "17. Inactive Factory Lead Re-Engagement Workflow", "Design a multi-step re-engagement workflow to reconnect with factory MDs or Compliance Heads who inquired about {{OFFER}} 60–90 days ago, using fresh regulatory triggers (e.g., Feb 1, 2027 ZDHC StZ V2 countdown)."],
+      ["p.52", "18. Incomplete Diagnostic Intake Form Recovery Workflow", "Create a respectful B2B recovery workflow for executives who started the diagnostic intake form on ascendixbd.com or clicked the SOW link without completing booking, offering a direct WhatsApp or 15-minute scope call option."],
+      ["p.52", "19. Past Client Reactivation & Annual Compliance Refresh Workflow", "Design an automated reactivation workflow alerting past diagnostic clients ahead of annual buyer audit cycles or new ZDHC/RSL updates to book a refresh audit or retainer."],
+      ["p.52", "20. Multi-Channel Executive Touchpoint Orchestration (Email + LinkedIn + WhatsApp)", "Create an orchestrated B2B workflow synchronizing email, LinkedIn engagement, and WhatsApp follow-up drafts for {{OFFER}} so prospects receive cohesive, non-repetitive technical value."],
+      ["p.53", "21. End-to-End B2B Consulting Sales Pipeline Automation (M1–M9 Aligned)", "Design a complete sales pipeline automation aligned with Ascendix's M1–M9 operating playbook for {{OFFER}}—from initial lead capture and 27-min discovery call to 1-page SOW generation and deal closure."],
+      ["p.53", "22. Client Onboarding & Pre-Factory-Walk Data Intake Automation", "Design an automated onboarding workflow for {{OFFER}} that triggers upon SOW signature and advance payment: sending the mutual NDA, pre-visit chemical inventory/lab-report upload checklist, and 2-day site-walk itinerary."],
+      ["p.53", "23. Repeat-Client Priority & Multi-Plant Expansion Workflow", "Create a workflow that tracks multi-plant textile groups where Ascendix completed {{OFFER}} at one unit, triggering structured expansion proposals for sister dyeing, thread, or garment units."],
+      ["p.53-54", "24. Factory Persona & Sub-Sector Segmentation Workflow", "Design an automated segmentation workflow categorizing incoming leads by sub-sector (Yarn Dyeing, Sewing Thread, Denim Washing, Composite RMG) and role (MD, GM, Compliance Head) to tailor {{OFFER}} messaging."],
+      ["p.54", "25. Weekly Executive KPI Dashboard & M9 Measurement Automation", "Create an automated weekly KPI reporting dashboard (Google Sheets / Looker Studio) tracking Ascendix's full KPI dictionary: publishing cadence, qualified discovery calls, SOW conversion rate, delivery hours (<=52 hrs for C1), and net margin."],
+      ["p.54", "26. Trigger-Based Ascension Workflow (C1 / 30-Day Audit -> 90-Day Flagship)", "Design an automated workflow that triggers tailored ascension proposals for the 90-Day Thread-to-Trust System Transformation as soon as a client's Financial Leakage Model in {{OFFER}} exceeds a defined ROI threshold."],
+      ["p.54", "27. Lead Scoring & Priority Escalation for High-Urgency Factory Inquiries", "Create a lead-scoring algorithm in Google Sheets/Zapier that assigns priority scores based on urgent triggers (active buyer shipment hold, repeat RSL failure, <6 months to StZ V2 audit) so Engr. Shalim Sharder prioritizes high-urgency calls."],
+      ["p.55", "28. Multi-Step Executive Briefing & Roundtable Funnel Automation", "Create a workflow automating registration, pre-event factory pain-point polling, live briefing reminders, and post-event 1-on-1 diagnostic call booking for {{OFFER}}."],
+      ["p.55", "29. Post-Readout Delivery Quality (QA) & Client Satisfaction Survey Workflow", "Design an automated QA and feedback workflow enforcing Ascendix's 7 pre-readout quality checkpoints and 6 post-readout acceptance checkpoints for {{OFFER}}, capturing Net Promoter Score (NPS) and qualitative feedback."],
+      ["p.55", "30. Continuous Service Improvement & Root-Cause Database Feedback Loop", "Design a workflow that logs anonymized diagnostic findings and client feedback from {{OFFER}} into Ascendix's internal technical pattern library to sharpen future diagnostics."],
+      ["p.55-56", "31. Post-Engagement Executive Value & Industry Update Sequence", "Create an automated post-engagement sequence delivering monthly RSL/MRSL regulatory alerts, dye-house efficiency benchmarks, and CAPA reminders to past clients of {{OFFER}}."],
+      ["p.56", "32. Multi-Step Technical Lead Nurturing Engine with Evidence-Graded Content", "Design a multi-step lead nurturing engine delivering evidence-graded technical case notes and profit-leak calculators to prospects considering {{OFFER}}."],
+      ["p.56", "33. Segmented Post-Webinar Follow-Up (Full Attendees vs. Partial vs. No-Shows)", "Create a segmented post-webinar workflow sending tailored replay briefings, executive summary PDFs, and discovery call invitations for {{OFFER}} based on attendance behavior."],
+      ["p.56", "34. Real-Time Consulting Capacity & Solo-Founder Workload Guardrail Automation", "Design an automated capacity tracker monitoring Engr. Md Shalim Sharder's weekly consulting hours (10–15 hr/week solo guardrail; ~52 hrs per 3-week C1 diagnostic) and automatically shifting new inquiries to a waitlist when capacity is full."],
+      ["p.57", "35. Cold/Dormant Opportunity Revival Workflow with New Technical Proof", "Create a multi-step revival workflow for dormant factory opportunities in the OPP-YYYY-NNN register, re-engaging them with new ZDHC StZ V2 checklists or updated cost-leakage insights."],
+      ["p.57", "36. Ongoing AI & Sourcing Retainer Renewal & Milestone Automation", "Design a workflow managing monthly deliverables, KPI report generation, invoice reminders, and quarterly renewal reviews for clients on Ascendix's Ongoing AI Automation & Global Sourcing Retainer."],
+      ["p.57", "37. Evidence Register (EV-NNN) & Verified Proof Collection Automation", "Create an automated workflow after every completed {{OFFER}} engagement to log documentary proof into the Evidence Register (EV-NNN), grade claims [Observed/Documented/Inferred], and track written client consent."],
+      ["p.57-58", "38. Unbooked Discovery Call Recovery Workflow", "Design a 3-step recovery workflow for qualified factory leads who filled out the initial intake questionnaire on ascendixbd.com but did not pick a calendar slot for their discovery call."],
+      ["p.58", "39. Long-Term Client Relationship & Annual Nomination Audit Partner Workflow", "Design an automated annual lifecycle workflow keeping Ascendix positioned as the factory's long-term technical partner across seasonal buyer audits and new line nominations."],
+      ["p.58", "40. Dynamic Opportunity Prioritization & Weekly Founder Action Digest", "Create an automated Monday-morning digest workflow that emails Engr. Md Shalim Sharder the top 5 highest-priority factory leads, pending SOWs, and scheduled diagnostic tasks for the week."],
+      ["p.58", "41. Multi-Channel Retargeting & High-Intent Page Visit Alert Workflow", "Design a workflow that alerts the founder and queues a tailored follow-up draft whenever a known prospect revisits the SOW or C1 Diagnostic pricing/deliverables section on ascendixbd.com."],
+      ["p.59", "42. High-Converting Technical Workshop Promotion & Attendance Workflow", "Design a complete pre-, during-, and post-workshop automation workflow for small-group technical briefings with factory MDs and Compliance Heads promoting {{OFFER}}."],
+      ["p.59", "43. Client Portal & Diagnostic Deliverable Handover Automation", "Create a structured client handover workflow using Notion/Google Drive that organizes the 5 deliverables of {{OFFER}} (Cause Map, Gap Scorecard, Financial Leakage Model, 90-Day CAPA Plan, Readout Summary) with controlled access."],
+      ["p.59", "44. Post-Audit Modular Upsell Automation (CAPA Implementation Support)", "Design a workflow that triggers modular implementation support or retainer options 14 days after a factory receives their 90-Day CAPA Plan from {{OFFER}}."],
+      ["p.59-60", "45. Post-Readout Executive Relationship & Quarterly Boardroom Check-In Workflow", "Create an automated quarterly check-in workflow for Factory MDs who completed {{OFFER}}, tracking their realized margin recovery and retest reduction."],
+      ["p.60", "46. Multi-Channel Proposal Follow-Up (Email + WhatsApp + LinkedIn Touch)", "Design a coordinated 10-day proposal follow-up workflow after sending a 1-page SOW for {{OFFER}}, combining email value notes and respectful WhatsApp check-ins."],
+      ["p.60", "47. Strategic Partner & Alumni Introduction Tracking Workflow", "Create a workflow to manage and nurture introductions from BUTEX alumni, technical directors, and buying-house executives referring factories to {{OFFER}}."],
+      ["p.60", "48. Verified Case-Study Publishing & Claim-Compliance Check Workflow", "Design a governance workflow that checks every draft case study or public claim against Ascendix's Conflict & Claim Register (K1–K16) before allowing external publication."],
+      ["p.60-61", "49. Automated Inbound Lead Qualification & SOW Pre-Scoping Workflow", "Design an intake qualification workflow that evaluates incoming ascendixbd.com diagnostic requests by plant type, issue count (max 2 related issues at 1 site for C1), and timeline urgency."],
+      ["p.61", "50. Full-Funnel B2B Consulting Revenue & Delivery Automation Architecture", "Design a comprehensive, end-to-end automation architecture connecting ascendixbd.com lead capture, OPP-YYYY-NNN CRM tracking, 27-minute discovery call prep, 1-page SOW generation, 7-point QA delivery checks, EV-NNN evidence logging, and retainer ascension."],
+      ["p.61", "51. Master AI-Driven Solo-Founder Consulting Operating System (M1–M9)", "Act as an AI workflow architect for Ascendix Consulting (https://ascendixbd.com/). Design the complete low-cost Chrome/no-code operating system automating repetitive research, drafting, CRM logging, and reporting across modules M1–M9—while preserving 100% human-in-the-loop authority on all external publishing, pricing, and contract signing."]
+    ];
+
+    // Section 15: AI Prompt Bank (Pages 80-89) -> 50 prompts (preserving PDF numbering including duplicate #3 and skipped #43)
+    const BANK_SPECS = [
+      ["p.80", "1. 90-Day Multi-Channel B2B Marketing Plan for Ascendix Consulting", "Act as a senior B2B industrial marketing strategist. Create a 90-day multi-channel marketing plan for Ascendix Consulting (https://ascendixbd.com/) targeting Managing Directors, Dyeing GMs, and Compliance Heads at export textile, sewing-thread, and RMG factories in Bangladesh, focused on booking {{OFFER}}, with weekly KPIs and lean budget allocation."],
+      ["p.80", "2. Consultative Cold Email for Export Dyeing & RMG Factories", "Write a persuasive, peer-level cold email from Engr. Md Shalim Sharder (Ascendix Consulting) to an export dyeing or RMG factory MD/GM offering {{OFFER}}, including a strong financial/compliance value proposition and a low-friction 20-minute discovery call CTA."],
+      ["p.80", "3A. 10 LinkedIn Post Ideas Targeting Textile Factory CFOs & MDs", "Generate 10 high-converting LinkedIn post ideas for Ascendix Consulting designed to attract CFOs and Managing Directors of mid-to-large textile & RMG groups by exposing the hidden financial P&L cost of repeat RSL retests, shipment holds, and re-dyeing."],
+      ["p.80", "3B. 10 LinkedIn Post Ideas Targeting Technical & Compliance Directors", "Generate 10 high-converting LinkedIn post ideas for Ascendix Consulting designed to attract Technical Directors, Dye-House GMs, and Heads of Compliance preparing for the February 1, 2027 ZDHC Supplier to Zero (StZ) V2 transition and global buyer nominations."],
+      ["p.81", "4. Technical Whitepaper-to-LinkedIn Carousel & Video Repurposing", "Repurpose a 1,000-word technical article on 'How Export Dye-Houses & Thread Mills Eliminate Repeat RSL/MRSL Failures and Recover Hidden Margin in 90 Days' into 5 LinkedIn carousel post scripts and 3 short-form technical video hooks for Ascendix Consulting."],
+      ["p.81", "5. Google Search Ad Headlines for Bangladesh Textile Compliance & Dyeing Consulting", "Write 5 high-intent variations of Google Search ad headlines for Ascendix Consulting specializing in {{OFFER}} for export factories in Dhaka, Gazipur, Savar, Narayanganj, and Chattogram."],
+      ["p.81", "6. Ideal Customer Avatar (ICP) for Export Textile Factory Owners & GMs", "Create a detailed B2B customer avatar for Ascendix Consulting's primary buyer of {{OFFER}} (Export Factory MD, Dye-House GM, and Compliance Head in Bangladesh), including operational KPIs, hidden pain points, buying triggers, objections, and preferred communication channels."],
+      ["p.81", "7. 4-Part Welcome Email Sequence for Ascendix Checklist Subscribers", "Draft a 4-part welcome email sequence for factory executives who download a technical checklist from https://ascendixbd.com/, focusing on delivering immediate floor-level value, building trust in Engr. Shalim Sharder's 22+ years track record, and inviting them to book {{OFFER}}."],
+      ["p.81", "8. 20 Technical Lead Magnet Ideas for Textile MDs, Dyeing GMs & Compliance Heads", "List 20 high-value B2B lead magnet ideas (calculators, scorecards, SOP checklists, StZ V2 gap templates) for Ascendix Consulting targeting textile, yarn dyeing, sewing thread, denim, and RMG leaders."],
+      ["p.81", "9. Competitor Analysis: 3 Alternative Options Factories Use vs. Ascendix", "Analyze the top 3 alternatives export factories currently rely on instead of Ascendix Consulting (1: In-house firefighting, 2: Chemical vendor free trials, 3: Generic compliance audit firms), comparing their incentives, blind spots, pricing, and why {{OFFER}} delivers superior root-cause certainty."],
+      ["p.82", "10. 5 Ultra-Concise Video / Ad Hooks (<50 Characters) for Fast Executive Attention", "Write 5 variations of ultra-concise ad/video hooks for {{OFFER}}, each under 50 characters and focused on measurable root-cause diagnosis and margin recovery."],
+      ["p.82", "11. 200-Word Follow-Up Email to Warm Manufacturing CEO / MD", "Act as a senior B2B industrial copywriter and craft a 200-word follow-up email targeting MDs/CEOs of mid-to-large textile manufacturing groups, highlighting how {{OFFER}} isolates the root causes of repeat RSL failures and re-dyeing costs within 3–4 weeks, with a clear CTA to book a 20-minute diagnostic call."],
+      ["p.82", "12. 30-Day LinkedIn Authority Content Plan for Factory C-Suite & Buyers", "Develop a complete 30-day LinkedIn content plan for Engr. Md Shalim Sharder (Ascendix Consulting) aiming to attract high-value textile factory owners and global brand sourcing leaders, including post formats, technical hooks, detailed captions, diagram suggestions, and engagement strategies aligned with the 14:00–16:00 GMT window."],
+      ["p.82", "13. 7-Email Consultative Sequence for ZDHC StZ V2 & RSL Diagnostic Readiness", "Write a comprehensive 7-email consultative sequence for {{OFFER}}, starting with problem awareness around repeat RSL/MRSL failures and the Feb 1, 2027 ZDHC StZ V2 deadline, incorporating floor-tested engineering storytelling and a clear discovery call conversion goal."],
+      ["p.82", "14. 10-Part Short-Form Technical Video Campaign for LinkedIn & YouTube", "Create a detailed 10-video short-form technical briefing campaign for Ascendix Consulting launching {{OFFER}}, including 10 unique shop-floor root-cause concepts, script outlines, visual diagram cues, and CTAs to https://ascendixbd.com/."],
+      ["p.83", "15. 2-Minute B2B Executive Cold/Warm Call Opener & Discovery Transition Script", "Draft a respectful, high-authority 2-minute B2B phone/WhatsApp call script for Engr. Md Shalim Sharder speaking with a Textile Factory Director or GM—incorporating peer rapport, pain-point identification around repeat chemical failures or dyeing leaks, value proposition of {{OFFER}}, objection handling, and scheduling the 27-minute discovery call."],
+      ["p.83", "16. 90-Day Omnichannel B2B Lead Generation Strategy for Ascendix", "Design a 90-day omnichannel B2B lead generation strategy for Ascendix Consulting serving export textile & RMG mills, integrating LinkedIn technical authority, warm BUTEX/industry network outreach, executive roundtables, downloadable diagnostic scorecards, and email automation, with KPIs for each channel."],
+      ["p.83", "17. 10 B2B Ad Primary Text Variations for Different Factory Buyer Personas", "Write 10 high-conversion B2B ad primary text variations (each under 100 words) for {{OFFER}}, addressing different factory personas (Factory MD, CFO, Dye-House GM, Sewing Thread Plant Head, Compliance Manager) and seasonal audit deadlines."],
+      ["p.83", "18. Step-by-Step Technical Video Funnel for Factory Engineers & Decision-Makers", "Produce a step-by-step B2B video funnel for Ascendix Consulting targeting textile engineers, GMs, and MDs—including top-of-funnel technical teardown videos, mid-funnel methodology walkthroughs of {{OFFER}}, and bottom-of-funnel discovery call invitations."],
+      ["p.83", "19. B2B Case Study Blueprint: Documenting a Diagnostic & Margin-Recovery Sprint", "Draft an evidence-graded B2B case study template showcasing how an Ascendix diagnostic sprint identified hidden dye-house/chemical root causes in 3 weeks—including baseline problem structure, [Observed/Documented/Inferred] evidence presentation, financial leakage calculation, and attention-grabbing executive headlines."],
+      ["p.83", "20. Website Diagnostic Intake Triage Script for ascendixbd.com", "Write an interactive diagnostic intake triage script for https://ascendixbd.com/ offering visitors a structured self-assessment for {{OFFER}}, including 6 qualifying questions (plant type, repeat RSL/shade challenge, timeline, decision role), value-based technical responses, and a direct CTA to book a discovery call."],
+      ["p.84", "21. 12-Month Inbound Authority & SEO Plan for ascendixbd.com", "Act as a B2B industrial growth consultant and create a 12-month inbound marketing plan for Ascendix Consulting (https://ascendixbd.com/), including technical blog themes, Bangladesh/global textile SEO keyword strategy, lead magnet scorecards, email workflows, and quarterly executive webinars to generate enterprise factory leads."],
+      ["p.84", "22. 5-Email Re-Engagement Sequence for Dormant Factory Prospects", "Write a detailed 5-email re-engagement sequence for factory prospects who previously inquired about Ascendix Consulting but paused—using new regulatory urgency (Feb 1, 2027 ZDHC StZ V2), fresh profit-leak math, and bounded diagnostic slots to book a call for {{OFFER}}."],
+      ["p.84", "23. 20-Slide Executive Readout & Flagship Transformation Pitch Deck Outline", "Develop a 20-slide executive presentation outline for Engr. Md Shalim Sharder to deliver the 60–90 minute Diagnostic Readout and pitch the 90-Day Thread-to-Trust System Transformation to Factory MDs—incorporating the graded Cause Map, Gap Scorecard, Financial Leakage Model, 90-Day CAPA Roadmap, and ROI projections."],
+      ["p.84", "24. LinkedIn Outreach Campaign Targeting Textile Group CFOs & MDs", "Create a comprehensive LinkedIn outreach campaign for Ascendix Consulting targeting CFOs and Managing Directors of textile & RMG groups, including connection requests, value-first follow-up scripts, and conversation starters focused on eliminating retest, chargeback, and re-dyeing losses via {{OFFER}}."],
+      ["p.84", "25. 90-Day Targeted B2B Promotion Strategy for Tier-1 Export Mills", "Draft a 90-day targeted promotion strategy for Ascendix Consulting reaching Tier-1 export factories, including creative angles for LinkedIn and YouTube, audience targeting breakdown, pre-audit seasonal hooks, and budget allocation."],
+      ["p.85", "26. 15 High-Intent Technical Blog Post Topics for ascendixbd.com SEO", "Generate 15 long-form technical blog post topics with authoritative titles for https://ascendixbd.com/, each designed to rank for high-intent B2B keywords (ZDHC StZ V2 Bangladesh, RSL MRSL root cause, yarn dyeing RFT optimization, sewing thread buyer nomination) and drive organic inquiries for {{OFFER}}."],
+      ["p.85", "27. Long-Form Sales Page Copy for the 90-Day Thread-to-Trust System Transformation", "Write persuasive long-form landing page copy for Ascendix Consulting's flagship 90-Day Thread-to-Trust System Transformation (and its entry wedge {{OFFER}}), highlighting floor-to-boardroom outcomes, Engr. Shalim Sharder's 22+ years & 3 global brand nominations, 4-phase breakdown, SOW boundaries, and diagnostic call CTA."],
+      ["p.85", "28. 5-Part Visual Story / Slide Series on RSL & Dye-House Root Causes", "Design a 5-part visual slide story series for LinkedIn and WhatsApp Status demonstrating how Ascendix isolates a recurring dye-house or MRSL failure from chemical store to final wash-off, ending with a swipe/click CTA to book {{OFFER}}."],
+      ["p.85", "29. 3-Month Content Repurposing Plan for 50 Technical Floor Lessons", "Outline a 3-month content repurposing strategy turning 50 real-world dye-house, sewing-thread, and chemical compliance lessons from Engr. Md Shalim Sharder's 22+ year career into LinkedIn carousels, short technical videos, ascendixbd.com articles, and executive email briefings."],
+      ["p.85", "30. 7-Email Proposal Recovery Sequence for Stalled Diagnostic SOWs", "Write a detailed 7-email follow-up sequence for factory executives who requested a Scope of Work (SOW) for {{OFFER}} but haven't signed yet—using cost-of-delay calculations, SOW boundary clarity, NDA reassurance, and limited monthly slot availability to close the engagement."],
+      ["p.86", "31. 6-Month Executive Lead Generation Roadmap for Ascendix Consulting", "Act as a senior B2B digital strategist and design a 6-month lead generation roadmap for Ascendix Consulting targeting textile corporate directors and plant heads—incorporating technical webinar funnels, LinkedIn authority, gated ZDHC/RSL scorecards, and industry podcast/panel appearances with measurable KPIs."],
+      ["p.86", "32. 3-Email Sequence Moving Diagnostic Clients to 90-Day Transformation or Retainer", "Write a persuasive 3-email sequence for factory clients completing {{OFFER}}, moving them smoothly from their 60–90 minute Executive Readout into the 90-Day Thread-to-Trust System Transformation or Ongoing AI Automation & Sourcing Retainer."],
+      ["p.86", "33. 45-Day Video & Carousel Content Plan on Industrial Finance & Cost Leaks", "Develop a 45-day content plan for Engr. Md Shalim Sharder educating factory owners on industrial finance and hidden production cost leaks (liquor ratios, re-shade utilities, chemical wastage, retest fees), with clear CTAs to book {{OFFER}}."],
+      ["p.86", "34. 12-Step Consultative Discovery & Qualification Script for Enterprise Mills", "Create a 12-step consultative call script for pitching {{OFFER}} to large composite textile corporations—including discovery questions, technical root-cause framing, SOW boundary clarification, objection handling, and next-step commitment."],
+      ["p.86", "35. End-to-End Funnel for Executive Masterclass -> Diagnostic Sprint", "Draft a complete B2B funnel starting with a 45-minute live/recorded Executive Technical Briefing ('Preparing Your Dye-House & Chemical System for 2027 Buyer Standards'), moving through email nurturing into booking {{OFFER}}."],
+      ["p.87", "36. 20 Proof & Authority Content Ideas (Respecting Claim Register Rules)", "Generate 20 high-trust proof and authority content ideas for Ascendix Consulting—leveraging Engr. Shalim Sharder's unconditional K1 proof (22+ years across 5 manufacturers, BUTEX + MBA, 3 global brand nominations with H&M, Kontoor, BESTSELLER), methodology teardown diagrams, and anonymized evidence-graded floor calculations."],
+      ["p.87", "37. 5 YouTube Pre-Roll / LinkedIn Video Ad Scripts (<30 Seconds)", "Write 5 variations of 30-second video ad scripts for {{OFFER}} targeting textile factory leaders and global sourcing executives, focused on eliminating repeat compliance failures, recovering margin leaks, and winning buyer trust."],
+      ["p.87", "38. 6-Part Technical Lead Magnet Series for ascendixbd.com", "Outline a 6-part interconnected technical lead magnet series for https://ascendixbd.com/ (1: RSL Repeat-Failure Checklist, 2: Feb 2027 ZDHC StZ V2 Readiness Scorecard, 3: Dye-House RFT & Re-Dyeing Cost Calculator, 4: Sewing-Thread Nomination Dossier Guide, 5: Chemical Store Lot-Traceability SOP, 6: 90-Day CAPA Template) to segment leads for {{OFFER}}."],
+      ["p.87", "39. 3-Month Industry Thought-Leader & Alumni Collaboration Strategy", "Create a 3-month collaboration strategy for Ascendix Consulting partnering with BUTEX alumni associations, textile testing specialists, and sustainable apparel forums—detailing partner selection criteria, co-hosted briefing formats, and lead attribution."],
+      ["p.87", "40. Weekly LinkedIn Thought-Leader Content Calendar for Inbound Leads", "Produce a repeatable weekly LinkedIn thought-leader content calendar for Engr. Md Shalim Sharder mapping out post types (Root-Cause Teardown, Industrial Finance Math, Buyer Nomination Lesson, Diagnostic Poll), engagement tactics, and CTA variations for {{OFFER}}."],
+      ["p.88", "41. 5-Day Executive Diagnostic Challenge Funnel ('Spot Your Factory's Profit Leaks')", "Act as a high-ticket B2B consulting strategist and create a 5-Day Executive Diagnostic Challenge ('5 Days to Map Your Dye-House's Hidden Profit & Compliance Leaks')—including registration page copy on ascendixbd.com, daily 10-minute floor audit prompts, and the final transition into booking {{OFFER}}."],
+      ["p.88", "42. 7-Email Follow-Up Sequence for Unclosed Discovery Call Prospects", "Write a detailed 7-email follow-up sequence for factory decision-makers who had an initial conversation about {{OFFER}} but haven't finalized their start date—using case math, regulatory deadline reminders, and bounded 3-week effort reassurance."],
+      ["p.88", "44. Quarterly SEO-Driven Technical Content Plan for ascendixbd.com (PDF #44)", "Create a quarterly SEO-driven technical content plan for Ascendix Consulting (https://ascendixbd.com/), including high-intent B2B keyword research, 6 deep-dive article outlines, industry backlink tactics, and conversion-focused diagnostic CTAs."],
+      ["p.88", "45. 5-Email Post-Webinar Follow-Up Sequence for Non-Booking Attendees", "Draft a 5-email follow-up sequence for factory executives who attended an Ascendix technical webinar but haven't booked a discovery call—addressing confidentiality/NDA, SOW exclusions, floor disruption concerns, and ROI."],
+      ["p.88", "46. 12 Interactive LinkedIn Poll & Diagnostic Quiz Ideas for Factory Leaders", "Generate 12 high-engagement LinkedIn Poll and technical quiz ideas for Engr. Md Shalim Sharder to spark discussion among Dyeing GMs, Compliance Heads, and Factory MDs while gathering market intelligence for {{OFFER}}."],
+      ["p.89", "47. Official Press Release / Industry Announcement for Ascendix Diagnostic Suite", "Write a professional B2B press release for textile trade media (e.g., Textile Today, Apparel Resources, Textile Focus) announcing Ascendix Consulting's specialized {{OFFER}} led by Engr. Md Shalim Sharder—highlighting industry relevance ahead of the Feb 1, 2027 ZDHC StZ V2 deadline."],
+      ["p.89", "48. Multi-Stage Retargeting Content Strategy Across the B2B Buyer Journey", "Outline a B2B retargeting strategy for Ascendix Consulting across different stages of the factory executive's decision journey (Stage 1: Problem Awareness, Stage 2: Methodology & Evidence-Grading Trust, Stage 3: Scoped SOW & Discovery Call Booking)."],
+      ["p.89", "49. LinkedIn Lead-Gen Campaign Brief Targeting Textile & RMG Executives", "Produce a detailed LinkedIn B2B campaign brief for Ascendix Consulting targeting Managing Directors, COOs, GMs of Dyeing, and Heads of Compliance in Bangladesh and South Asia—including ad formats, technical creative concepts, copy variations, and lead form setup for {{OFFER}}."],
+      ["p.89", "50. Master Brand Voice & Technical Messaging Guide for Ascendix Consulting", "Create a comprehensive Brand Voice, Terminology, and Governance Guide for Ascendix Consulting ('From Thread to Trust' — https://ascendixbd.com/). Define tone (BUTEX engineer + MBA industrial finance strategist), mandatory evidence grading ([Observed]/[Documented]/[Inferred]), SOW boundary disclosures, vocabulary, and key brand narratives across all channels."]
+    ];
+
+    // BUILD UNIFIED 255 PROMPT ARRAY
+    const ALL_PROMPTS = [];
+
+    CORE_PROMPTS.forEach((p, idx) => {
+      ALL_PROMPTS.push({
+        uid: idx + 1,
+        code: p.id,
+        cat: "CORE",
+        catLabel: "07 · High-Impact Core",
+        pdfPage: p.pdfPage,
+        title: p.title,
+        template: p.prompt
+      });
+    });
+
+    IDEA_SPECS.forEach((item, idx) => {
+      const num = idx + 1;
+      ALL_PROMPTS.push({
+        uid: ALL_PROMPTS.length + 1,
+        code: `IDEA-${String(num).padStart(2, '0')}`,
+        cat: "IDEA",
+        catLabel: "08A · Idea & Market Research",
+        pdfPage: item[0],
+        title: `Idea & Market Research #${num}: ${item[1]}`,
+        template: `You are a ${item[2]} with 20+ years of experience in the global textile, yarn dyeing, sewing thread, and RMG supply chain. Context: Ascendix Consulting ("From Thread to Trust" — https://ascendixbd.com/), led by Engr. Md Shalim Sharder (BUTEX Textile Engineer, MBA in Industrial Finance, 22+ years floor-to-boardroom leadership, 3 global brand nominations with H&M, Kontoor Brands, and BESTSELLER). Task: ${item[3]} Ensure every recommendation respects Ascendix's evidence-grading rules ([Observed]/[Documented]/[Inferred]), SOW exclusions (no lab testing guarantees or certification issuance), and solo-founder weekly capacity.`
+      });
+    });
+
+    PRODUCT_SPECS.forEach((item, idx) => {
+      const num = idx + 1;
+      ALL_PROMPTS.push({
+        uid: ALL_PROMPTS.length + 1,
+        code: `PROD-${String(num).padStart(2, '0')}`,
+        cat: "PRODUCT",
+        catLabel: "08B · Product & Content Creation",
+        pdfPage: item[0],
+        title: `Product & Content #${item[1]}`,
+        template: `${item[2]} Tailor all output specifically for Ascendix Consulting ("From Thread to Trust" — https://ascendixbd.com/), founded by Engr. Md Shalim Sharder (BUTEX Textile Engineer, MBA in Industrial Finance, 22+ years running yarn dyeing and sewing-thread plants, 3 global brand nominations: H&M, Kontoor Brands, BESTSELLER). Enforce evidence grading ([Observed]/[Documented]/[Inferred]) and explicit SOW exclusions where applicable.`
+      });
+    });
+
+    SALES_SPECS.forEach((item, idx) => {
+      const num = idx + 1;
+      ALL_PROMPTS.push({
+        uid: ALL_PROMPTS.length + 1,
+        code: `SALE-${String(num).padStart(2, '0')}`,
+        cat: "SALES",
+        catLabel: "08C · Make Sales Fast",
+        pdfPage: item[0],
+        title: `Fast Sales #${item[1]}`,
+        template: `${item[2]} Anchor all copy in Ascendix Consulting's brand positioning ("From Thread to Trust" — https://ascendixbd.com/, WhatsApp +880 1711 596439, Engr. Md Shalim Sharder: 22+ years floor-to-boardroom leadership across 5 manufacturers & 3 global brand nominations). Maintain a consultative, peer-to-peer engineering and industrial finance tone, and never promise guaranteed future lab test passes or certification issuance.`
+      });
+    });
+
+    AUTO_SPECS.forEach((item, idx) => {
+      const num = idx + 1;
+      ALL_PROMPTS.push({
+        uid: ALL_PROMPTS.length + 1,
+        code: `AUTO-${String(num).padStart(2, '0')}`,
+        cat: "AUTO",
+        catLabel: "08D · AI Automation",
+        pdfPage: item[0],
+        title: `Automation #${item[1]}`,
+        template: `Act as a B2B consulting systems & AI workflow automation specialist for Ascendix Consulting (https://ascendixbd.com/). ${item[2]} Use free or low-cost Chrome/no-code tools (Google Sheets, Notion, Zapier/Make, Gmail, Calendly, WhatsApp Business, Claude/ChatGPT). CRITICAL GOVERNANCE RULE: The AI agent only prepares drafts, scores leads, and logs records (OPP-YYYY-NNN / EV-NNN)—it NEVER autonomously publishes posts, sends client messages, sets prices, or signs contracts without Engr. Md Shalim Sharder's manual approval.`
+      });
+    });
+
+    BANK_SPECS.forEach((item, idx) => {
+      const num = idx + 1;
+      ALL_PROMPTS.push({
+        uid: ALL_PROMPTS.length + 1,
+        code: `BANK-${String(num).padStart(2, '0')}`,
+        cat: "BANK",
+        catLabel: "15 · AI Prompt Bank",
+        pdfPage: item[0],
+        title: `Prompt Bank #${item[1]}`,
+        template: `${item[2]} Customize specifically for Ascendix Consulting ("From Thread to Trust" — https://ascendixbd.com/), led by Engr. Md Shalim Sharder (BUTEX Textile Engineer, MBA in Industrial Finance, 22+ years experience, 3 global brand nominations: H&M, Kontoor Brands, BESTSELLER). Ensure all claims comply with Ascendix's evidence-grading standards ([Observed]/[Documented]/[Inferred]) and SOW boundaries.`
+      });
+    });
+
+    let activeCategory = "ALL";
+
+    function getResolvedPrompt(template) {
+      const selectedOfferKey = document.getElementById("offerSelect").value;
+      const offerText = OFFER_MAP[selectedOfferKey] || OFFER_MAP.all;
+      return template.replace(/\{\{OFFER\}\}/g, offerText);
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        if (btn.getAttribute("data-cat") === cat) {
+          btn.className = "cat-btn px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 transition";
+        } else {
+          btn.className = "cat-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600 transition";
+        }
+      });
+      renderPrompts();
+    }
+
+    function renderPrompts() {
+      const query = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+      const grid = document.getElementById("promptsGrid");
+      const filtered = ALL_PROMPTS.filter(item => {
+        const matchesCat = activeCategory === "ALL" || item.cat === activeCategory;
+        if (!matchesCat) return false;
+        if (!query) return true;
+        const resolved = getResolvedPrompt(item.template).toLowerCase();
+        return (
+          item.title.toLowerCase().includes(query) ||
+          item.code.toLowerCase().includes(query) ||
+          item.catLabel.toLowerCase().includes(query) ||
+          resolved.includes(query)
+        );
+      });
+
+      document.getElementById("resultCounter").textContent = `Showing ${filtered.length} of ${ALL_PROMPTS.length} fine-tuned prompts`;
+
+      grid.innerHTML = filtered.map(item => {
+        const text = getResolvedPrompt(item.template);
+        return `
+          <article class="card-surface rounded-2xl p-4 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 text-[11px] font-mono font-bold rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">${item.code}</span>
+                  <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-slate-800 text-slate-300">${item.catLabel}</span>
+                </div>
+                <span class="text-[11px] font-mono text-slate-400">PDF ${item.pdfPage} · #${item.uid}/255</span>
+              </div>
+              <h3 class="text-sm font-bold text-white mb-2 leading-snug">${item.title}</h3>
+              <textarea
+                id="prompt-box-${item.uid}"
+                rows="6"
+                class="w-full rounded-xl bg-slate-950/85 border border-slate-800/90 p-3 text-xs text-slate-200 font-mono leading-relaxed focus:outline-none focus:border-emerald-500"
+              >${text}</textarea>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <button
+                onclick="copyPrompt(${item.uid}, true)"
+                class="flex-1 px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-md shadow-emerald-500/10"
+              >
+                <span>Copy Prompt (Uses Toggle)</span>
+              </button>
+              <button
+                onclick="copyPrompt(${item.uid}, false)"
+                class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition"
+                title="Copy only this prompt without the Master Meta-Prompt"
+              >
+                Prompt Only
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastMsg").textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2400);
+    }
+
+    function copyTextToClipboard(text, label) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(label));
+      } else {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+        showToast(label);
+      }
+    }
+
+    function copyMetaOnly() {
+      const meta = document.getElementById("metaPromptText").value.trim();
+      copyTextToClipboard(meta, "Master Meta-Prompt copied!");
+    }
+
+    function copyPrompt(uid, respectToggle) {
+      const box = document.getElementById(`prompt-box-${uid}`);
+      const promptText = box ? box.value.trim() : "";
+      const includeMeta = respectToggle && document.getElementById("includeMetaToggle").checked;
+      const meta = document.getElementById("metaPromptText").value.trim();
+
+      const finalPayload = includeMeta
+        ? `${meta}\n\n### SPECIFIC TASK PROMPT:\n${promptText}`
+        : promptText;
+
+      copyTextToClipboard(
+        finalPayload,
+        includeMeta
+          ? `Copied Prompt #${uid} + Master Meta-Prompt!`
+          : `Copied Prompt #${uid} (Standalone)!`
+      );
+    }
+
+    function toggleMetaCollapse() {
+      const container = document.getElementById("metaPromptContainer");
+      container.classList.toggle("hidden");
+    }
+
+    function exportAllJSON() {
+      const meta = document.getElementById("metaPromptText").value.trim();
+      const payload = {
+        brand: "Ascendix Consulting — From Thread to Trust",
+        website: "https://ascendixbd.com/",
+        founder: "Engr. Md Shalim Sharder",
+        totalPrompts: ALL_PROMPTS.length,
+        masterMetaPrompt: meta,
+        prompts: ALL_PROMPTS.map(p => ({
+          uid: p.uid,
+          code: p.code,
+          category: p.catLabel,
+          pdfPage: p.pdfPage,
+          title: p.title,
+          prompt: getResolvedPrompt(p.template)
+        }))
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ascendix-255-fine-tuned-prompts.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Exported all 255 prompts as JSON!");
+    }
+
+    document.getElementById("offerSelect").addEventListener("change", renderPrompts);
+    window.addEventListener("DOMContentLoaded", renderPrompts);
+  </script>
+</body>
+</html>
